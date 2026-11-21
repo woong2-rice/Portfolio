@@ -4,3 +4,5 @@ out
 .taste-skill
 *.tsbuildinfo
 next-env.d.ts
+# 프로젝트 스킬(디자인 스킬 원본은 디자인스킬 폴더에 있음)
+.claude/skills/
