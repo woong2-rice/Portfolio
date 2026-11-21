@@ -9,7 +9,7 @@ import type { Locale } from "@/lib/i18n";
 // 작품에 들어갈 때 1초 남짓 나오는 장면. 작품마다 그 작품다운 움직임이 하나씩 있어요.
 //   여행 기록장: 비행기가 점선을 그리며 날아가 화면을 떠남
 //   Langsplit: 외국어 인사 카드가 좌우로 넘겨져 날아감
-//   운세주막: 창호 문이 양쪽으로 열림
+//   운세주막: 숯빛 바탕에 놋쇠 살이 든 문이 양쪽으로 열림
 //   다이아몬드: 야구공이 포물선을 그리며 날아감
 //   재능은 애매하지 않다: 종이에 휘갈긴 낙서를 구겨 던지면 트로피로 바뀜
 //   삼국지 3부작: 칼과 창이 부딪히며 불꽃이 튀고, 그 자리에서 누런 새 하늘(황천)이 열림
@@ -130,7 +130,7 @@ function DoorScene({ color, name }: { color: Project["color"]; name: string }) {
   return (
     <>
       <motion.div
-        className="absolute inset-y-0 left-0 w-1/2 overflow-hidden bg-[#f6ecd6]"
+        className="absolute inset-y-0 left-0 w-1/2 overflow-hidden bg-[#1b1e22]"
         initial={{ x: 0 }}
         animate={{ x: 0 }}
         exit={{ x: "-100%" }}
@@ -139,7 +139,7 @@ function DoorScene({ color, name }: { color: Project["color"]; name: string }) {
         {lattice}
       </motion.div>
       <motion.div
-        className="absolute inset-y-0 right-0 w-1/2 overflow-hidden bg-[#f6ecd6]"
+        className="absolute inset-y-0 right-0 w-1/2 overflow-hidden bg-[#1b1e22]"
         initial={{ x: 0 }}
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
@@ -157,7 +157,7 @@ function DoorScene({ color, name }: { color: Project["color"]; name: string }) {
         transition={{ duration: 0.9 }}
       />
       <motion.p
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-[#3b2a1c] px-6 py-3 text-[clamp(1.75rem,1.2rem+2.5vw,3rem)] font-bold tracking-[-0.03em] text-[#f6ecd6]"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-xl bg-[#c8a45c] px-7 py-3 text-[clamp(1.75rem,1.2rem+2.5vw,3rem)] font-bold tracking-[-0.02em] text-[#121417]"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0 }}
@@ -441,13 +441,13 @@ function Lattice() {
     <svg className="absolute inset-0 h-full w-full" aria-hidden>
       <defs>
         <pattern id="shoji" width="96" height="120" patternUnits="userSpaceOnUse">
-          <rect width="96" height="120" fill="#f6ecd6" />
-          <rect width="6" height="120" fill="#3b2a1c" />
-          <rect width="96" height="6" fill="#3b2a1c" />
+          <rect width="96" height="120" fill="#1b1e22" />
+          <rect width="3" height="120" fill="#c8a45c" fillOpacity="0.45" />
+          <rect width="96" height="3" fill="#c8a45c" fillOpacity="0.45" />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill="url(#shoji)" />
-      <rect width="100%" height="100%" fill="none" stroke="#3b2a1c" strokeWidth="20" />
+      <rect width="100%" height="100%" fill="none" stroke="#24282d" strokeWidth="20" />
     </svg>
   );
 }
