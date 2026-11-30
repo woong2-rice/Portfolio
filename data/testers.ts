@@ -8,6 +8,8 @@ export type TesterApp = {
   groupUrl: string;
   testingUrl: string;
   storeUrl: string;
+  /** data/projects.ts 의 작품 id. 있으면 그 작품의 언어별 이름·색·화면을 가져다 써요 */
+  projectId?: string;
 };
 
 export const testerApps: TesterApp[] = [
@@ -18,5 +20,6 @@ export const testerApps: TesterApp[] = [
     groupUrl: "https://groups.google.com/g/unsejumak",
     testingUrl: "https://play.google.com/apps/testing/com.unsejumak.pages",
     storeUrl: "https://play.google.com/store/apps/details?id=com.unsejumak.pages",
+    projectId: "unse-jumak",
   },
 ];

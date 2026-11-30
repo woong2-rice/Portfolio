@@ -130,17 +130,127 @@ export const ui = {
   },
   testers: {
     title: { ko: "Beta testers", en: "Beta testers", ja: "Beta testers", zh: "Beta testers" },
-    group: { ko: "그룹 가입", en: "Join the group", ja: "グループに参加", zh: "加入群组" },
-    testing: { ko: "테스터 참여", en: "Become a tester", ja: "テスターに参加", zh: "成为测试者" },
-    install: { ko: "설치", en: "Install", ja: "インストール", zh: "安装" },
-    retry: { ko: "안 열리면 몇 분 뒤 다시", en: "If it won't open, retry in a few minutes", ja: "開かなければ数分後に再度", zh: "打不开请几分钟后再试" },
-    account: {
-      ko: "같은 Google 계정으로 진행해 주세요.",
-      en: "Please use the same Google account for every step.",
-      ja: "同じGoogleアカウントで進めてください。",
-      zh: "请使用同一个Google账号完成所有步骤。",
-    },
     closedBeta: { ko: "Closed beta", en: "Closed beta", ja: "Closed beta", zh: "Closed beta" },
+    // 첫 화면. {app} 자리에 앱 이름이 들어가요.
+    heroTitle: {
+      ko: "{app} 앱, 먼저 써 보실래요?",
+      en: "Try the {app} app first?",
+      ja: "{app}アプリ、先に使ってみませんか?",
+      zh: "要先试用{app}应用吗?",
+    },
+    heroBody: {
+      ko: "플레이스토어에 정식으로 올리기 전, 함께 써 볼 테스터를 모으고 있어요. 아래로 내리면서 세 단계만 따라오면 3분이면 끝나요.",
+      en: "Before it goes public on Google Play, I'm gathering testers. Scroll down and follow three steps. It takes about three minutes.",
+      ja: "Google Playで正式公開する前に、一緒に使ってくれるテスターを集めています。下にスクロールして三つの手順に沿えば、3分ほどで終わります。",
+      zh: "在 Google Play 正式上架之前，我正在招募一起试用的测试者。向下滚动，跟着三个步骤走，大约三分钟就能完成。",
+    },
+    releasedBody: {
+      ko: "플레이스토어에 정식으로 나왔어요. 테스트에 함께해 주신 분들 고마워요.",
+      en: "It's now live on Google Play. Thank you to everyone who tested it.",
+      ja: "Google Playで正式に公開されました。テストに参加してくださった皆さん、ありがとうございます。",
+      zh: "已在 Google Play 正式上架。感谢所有参与测试的朋友。",
+    },
+    needs: {
+      ko: "Android 폰과 Google 계정 하나",
+      en: "An Android phone and one Google account",
+      ja: "Androidスマホと Googleアカウント一つ",
+      zh: "一部 Android 手机和一个 Google 账号",
+    },
+    start: { ko: "따라가기", en: "Start", ja: "始める", zh: "开始" },
+    stepsTitle: { ko: "세 단계면 끝나요", en: "Three steps and you're in", ja: "三つの手順で完了", zh: "三步就完成" },
+    progress: { ko: "{n}/3 완료", en: "{n} of 3 done", ja: "{n}/3 完了", zh: "已完成 {n}/3" },
+    markDone: { ko: "했어요", en: "Mark done", ja: "できた", zh: "完成了" },
+    markUndo: { ko: "완료", en: "Done", ja: "完了", zh: "已完成" },
+    markUndoLabel: { ko: "완료 표시 지우기", en: "Clear done mark", ja: "完了の印を消す", zh: "取消完成标记" },
+    steps: [
+      {
+        title: { ko: "그룹에 가입해요", en: "Join the group", ja: "グループに参加", zh: "加入群组" },
+        body: {
+          ko: "테스터용 Google 그룹에 들어가 ‘그룹 가입’을 눌러 주세요. 이 그룹에 들어온 계정만 테스트 앱을 받을 수 있어요.",
+          en: "Open the testers' Google Group and tap ‘Join group’. Only accounts in this group can get the test app.",
+          ja: "テスター用のGoogleグループを開き、「グループに参加」を押してください。このグループに入ったアカウントだけがテスト版を受け取れます。",
+          zh: "打开测试者 Google 群组，点“加入群组”。只有加入这个群组的账号才能获取测试版。",
+        },
+        action: { ko: "그룹 열기", en: "Open the group", ja: "グループを開く", zh: "打开群组" },
+        tap: { ko: "그룹 가입", en: "Join group", ja: "グループに参加", zh: "加入群组" },
+        screen: { ko: "Google 그룹스", en: "Google Groups", ja: "Google グループ", zh: "Google 网上论坛" },
+      },
+      {
+        title: { ko: "테스터가 돼요", en: "Become a tester", ja: "テスターになる", zh: "成为测试者" },
+        body: {
+          ko: "테스트 참여 페이지에서 ‘테스터 되기’를 눌러 주세요. 그룹 가입이 반영되기까지 몇 분 걸릴 수 있어요.",
+          en: "On the testing page, tap ‘Become a tester’. Your group membership can take a few minutes to register.",
+          ja: "テスト参加ページで「テスターになる」を押してください。グループ参加が反映されるまで数分かかることがあります。",
+          zh: "在测试页面点“成为测试人员”。加入群组后可能需要几分钟才会生效。",
+        },
+        note: {
+          ko: "안 열리면 몇 분 뒤 다시",
+          en: "If it won't open, try again in a few minutes",
+          ja: "開かなければ数分後にもう一度",
+          zh: "打不开请几分钟后再试",
+        },
+        action: { ko: "참여 페이지 열기", en: "Open the testing page", ja: "参加ページを開く", zh: "打开测试页面" },
+        tap: { ko: "테스터 되기", en: "Become a tester", ja: "テスターになる", zh: "成为测试人员" },
+        screen: { ko: "Google Play 테스트", en: "Google Play testing", ja: "Google Play テスト", zh: "Google Play 测试" },
+      },
+      {
+        title: { ko: "설치해요", en: "Install it", ja: "インストール", zh: "安装" },
+        body: {
+          ko: "플레이스토어의 앱 페이지에서 ‘설치’를 누르면 끝이에요. 테스터가 된 계정에서만 설치 버튼이 보여요.",
+          en: "Tap ‘Install’ on the app's Google Play page and you're done. The button only shows for tester accounts.",
+          ja: "Google Playのアプリページで「インストール」を押せば完了です。ボタンはテスターのアカウントにだけ表示されます。",
+          zh: "在 Google Play 的应用页面点“安装”就完成了。只有成为测试者的账号才会看到安装按钮。",
+        },
+        action: { ko: "플레이스토어 열기", en: "Open Google Play", ja: "Google Playを開く", zh: "打开 Google Play" },
+        tap: { ko: "설치", en: "Install", ja: "インストール", zh: "安装" },
+        screen: { ko: "Google Play", en: "Google Play", ja: "Google Play", zh: "Google Play" },
+      },
+    ],
+    account: {
+      ko: "세 단계 모두 같은 Google 계정으로 진행해 주세요.",
+      en: "Please use the same Google account for all three steps.",
+      ja: "三つの手順すべてを同じGoogleアカウントで進めてください。",
+      zh: "三个步骤请使用同一个 Google 账号。",
+    },
+    stayTitle: { ko: "14일만 곁에 두어 주세요", en: "Keep it for 14 days", ja: "14日間だけ残しておいてください", zh: "请保留 14 天" },
+    stayBody: {
+      ko: "정식으로 출시하려면 테스터들이 14일 동안 앱을 지우지 않고 있어야 해요. 가끔 열어서 방을 둘러보고, 불편한 점이 보이면 알려 주세요.",
+      en: "To launch publicly, testers need to keep the app for 14 days. Open it now and then, look around the rooms, and tell me what feels off.",
+      ja: "正式公開するには、テスターが14日間アプリを削除せずに持っている必要があります。ときどき開いて部屋をのぞき、気になる点があれば教えてください。",
+      zh: "要正式上架，测试者需要保留应用 14 天不删除。偶尔打开看看各个房间，发现不顺手的地方请告诉我。",
+    },
+    feedback: { ko: "피드백 남기기", en: "Leave feedback", ja: "フィードバックを送る", zh: "留下反馈" },
+    helpTitle: { ko: "잘 안 될 때", en: "If something goes wrong", ja: "うまくいかないとき", zh: "遇到问题时" },
+    help: [
+      {
+        q: { ko: "‘앱을 찾을 수 없음’이 떠요", en: "It says the app can't be found", ja: "「アプリが見つかりません」と出ます", zh: "提示“找不到应用”" },
+        a: {
+          ko: "그룹에 가입한 계정과 플레이스토어에 로그인한 계정이 같은지 확인해 주세요. 가입 직후라면 몇 분 뒤 다시 열어 보세요.",
+          en: "Check that the account you joined the group with is the one signed in to Google Play. If you just joined, try again in a few minutes.",
+          ja: "グループに参加したアカウントと、Google Playにログインしているアカウントが同じか確かめてください。参加直後なら数分後にもう一度開いてみてください。",
+          zh: "请确认加入群组的账号和登录 Google Play 的账号是同一个。如果刚加入，请几分钟后再打开。",
+        },
+      },
+      {
+        q: { ko: "아이폰도 되나요?", en: "Does it work on iPhone?", ja: "iPhoneでも使えますか?", zh: "iPhone 可以吗?" },
+        a: {
+          ko: "이번 테스트는 Android만이에요. 아이폰에서는 웹으로 똑같이 쓸 수 있어요.",
+          en: "This test is Android only. On iPhone you can use the same thing on the web.",
+          ja: "今回のテストはAndroidのみです。iPhoneではWeb版で同じように使えます。",
+          zh: "这次测试只支持 Android。iPhone 可以通过网页版使用同样的功能。",
+        },
+        link: { ko: "웹으로 열기", en: "Open on the web", ja: "Web版を開く", zh: "打开网页版" },
+      },
+      {
+        q: { ko: "테스트를 그만두고 싶어요", en: "I want to stop testing", ja: "テストをやめたい", zh: "我想退出测试" },
+        a: {
+          ko: "2단계의 참여 페이지를 다시 열면 테스트에서 나가는 버튼이 있어요. 그다음 앱을 지우면 돼요.",
+          en: "Open the testing page from step two again; there is a button to leave the test. Then uninstall the app.",
+          ja: "手順2の参加ページをもう一度開くと、テストから抜けるボタンがあります。そのあとアプリを削除してください。",
+          zh: "重新打开第二步的测试页面，那里有退出测试的按钮，然后删除应用即可。",
+        },
+      },
+    ],
   },
 } satisfies Record<string, Record<string, unknown>>;
 
