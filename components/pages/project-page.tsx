@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { getProject, neighbours } from "@/data/projects";
 import { ui } from "@/data/site";
-import type { Locale } from "@/lib/i18n";
+import { prefix, type Locale } from "@/lib/i18n";
 import { Device } from "@/components/project-screen";
 import { Tilt } from "@/components/device/tilt";
 import { Preloader } from "@/components/project/preloader";
@@ -57,6 +58,14 @@ export function ProjectPage({ id, lang }: { id: string; lang: Locale }) {
             <p className="text-[0.9375rem]">
               {p.kind[lang]}, {p.started[lang]} {ui.detail.started[lang]}
             </p>
+            {p.beta && (
+              <p className="text-[0.9375rem]">
+                {p.beta[lang]} ·{" "}
+                <Link href={`${prefix(lang)}/testers`} className="font-semibold underline underline-offset-4">
+                  {ui.nav.testers[lang]} →
+                </Link>
+              </p>
+            )}
           </div>
         </div>
         <div data-r style={{ ["--d" as string]: 2 }} className="flex justify-center">

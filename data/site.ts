@@ -69,6 +69,7 @@ export const ui = {
     about: { ko: "About", en: "About", ja: "About", zh: "About" },
     contact: { ko: "Contact", en: "Contact", ja: "Contact", zh: "Contact" },
     feedback: { ko: "Feedback", en: "Feedback", ja: "Feedback", zh: "Feedback" },
+    testers: { ko: "Beta testers", en: "Beta testers", ja: "Beta testers", zh: "Beta testers" },
     language: { ko: "언어", en: "Language", ja: "言語", zh: "语言" },
     skip: { ko: "본문으로 건너뛰기", en: "Skip to content", ja: "本文へスキップ", zh: "跳到正文" },
     toTop: { ko: "맨 위로", en: "Back to top", ja: "トップへ戻る", zh: "回到顶部" },
@@ -126,6 +127,20 @@ export const ui = {
       ja: "使ってみて不便だった点、壊れていた所、あったらいい機能を教えてください。一つひとつ自分で読みます。",
       zh: "告诉我用起来不顺手的地方、坏掉的功能，或者你希望有的功能。每一条我都会亲自看。",
     },
+  },
+  testers: {
+    title: { ko: "Beta testers", en: "Beta testers", ja: "Beta testers", zh: "Beta testers" },
+    group: { ko: "그룹 가입", en: "Join the group", ja: "グループに参加", zh: "加入群组" },
+    testing: { ko: "테스터 참여", en: "Become a tester", ja: "テスターに参加", zh: "成为测试者" },
+    install: { ko: "설치", en: "Install", ja: "インストール", zh: "安装" },
+    retry: { ko: "안 열리면 몇 분 뒤 다시", en: "If it won't open, retry in a few minutes", ja: "開かなければ数分後に再度", zh: "打不开请几分钟后再试" },
+    account: {
+      ko: "같은 Google 계정으로 진행해 주세요.",
+      en: "Please use the same Google account for every step.",
+      ja: "同じGoogleアカウントで進めてください。",
+      zh: "请使用同一个Google账号完成所有步骤。",
+    },
+    closedBeta: { ko: "Closed beta", en: "Closed beta", ja: "Closed beta", zh: "Closed beta" },
   },
 } satisfies Record<string, Record<string, unknown>>;
 

@@ -16,6 +16,9 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           <Link href={`${base}/feedback`} className="font-medium">
             {ui.nav.feedback[lang]}
           </Link>
+          <Link href={`${base}/testers`} className="font-medium">
+            {ui.nav.testers[lang]}
+          </Link>
           <a href={`mailto:${site.contact.email}`} className="font-medium">
             Gmail
           </a>

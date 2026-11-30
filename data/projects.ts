@@ -63,6 +63,8 @@ export type Project = {
   features: Feature[];
   devNote: { tools: string; idea: L; period: L };
   roadmap: { version: string; label: L; state: RoadmapState }[];
+  /** 앱 비공개 테스트 같은 덧붙는 상태. 있으면 상세 페이지에 "Closed beta"와 /testers 링크가 나와요 */
+  beta?: L;
   /** 있으면 상세 페이지의 기능 판 대신 '계단식 시리즈 고르기'를 보여 줍니다 */
   series?: Series[];
 };
@@ -319,6 +321,7 @@ const list: Project[] = [
       zh: "炭色的酒幕里有六个房间。命理博士用八字和大运讲述你的故事，哈米尔解读你亲手抽的塔罗，旅人解读昨夜的梦，月下看两人的缘分，卖历书的老翁翻开新年的历书。负责财运的安行首客栈也即将开张。选一个房间就会出现那位解读人的菜单，选好菜单就开始解读。解读以论文和古典原文为依据。",
     },
     url: "https://unsejumak.pages.dev",
+    beta: { ko: "Closed beta", en: "Closed beta", ja: "Closed beta", zh: "Closed beta" },
     started: { ko: "2026년 10월", en: "October 2026", ja: "2026年10月", zh: "2026年10月" },
     color: { field: "#121417", ink: "#ece8df", accent: "#c8a45c", soft: "#1b1e22" },
     device: "phone",
