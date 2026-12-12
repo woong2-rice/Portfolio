@@ -521,6 +521,123 @@ const list: Project[] = [
     ],
   },
 
+  // ───────────────────────── 역사 회귀 게임 ─────────────────────────
+  {
+    id: "history-regression",
+    name: { ko: "역사 회귀 게임", en: "Back to History", ja: "歴史回帰ゲーム", zh: "历史回归游戏" },
+    latin: "Back to History",
+    status: "live",
+    statusLabel: { ko: "운영 중", en: "Live", ja: "公開中", zh: "已上线" },
+    kind: { ko: "회귀 인생 게임", en: "Second-life history game", ja: "回帰人生ゲーム", zh: "重生人生游戏" },
+    tagline: {
+      ko: "미래를 기억한 채 다시 태어난다면",
+      en: "Born again, remembering the future",
+      ja: "未来を覚えたまま生まれ直したら",
+      zh: "带着未来的记忆重新出生",
+    },
+    oneLine: {
+      ko: "어디서 태어날지 모르는 인생을, 미래를 기억한 채 다시 산다",
+      en: "Relive a life you can't choose, knowing what comes next",
+      ja: "どこに生まれるかわからない人生を、未来を覚えたまま生き直す",
+      zh: "出生在哪里由不得你，但你记得未来，再活一次",
+    },
+    summary: {
+      ko: "1950~2000년 사이, 72개 나라 가운데 어디의 어떤 집에 태어날지 뽑기로 정해져요. 기억하는 건 앞으로 일어날 역사뿐. 시간이 저절로 흐르다 기회가 오면 카드를 뒤집어 진학·직업·결혼·투자를 고르고, 실제 역사 사건이 속보로 끼어들어요. 고른 길에 따라 내 도트 캐릭터의 옷과 집, 가족이 바뀌고, 2025년에 한 생을 점수로 결산해요.",
+      en: "Between 1950 and 2000, a draw decides which of 72 countries and what kind of family you are born into. All you remember is the history still to come. Time flows on its own; when a chance arrives you flip cards to choose school, work, marriage and investments, while real historical events break in as news flashes. Your choices change your pixel character's clothes, home and family, and in 2025 the whole life is scored.",
+      ja: "1950〜2000年、72か国のどこのどんな家に生まれるかは抽選で決まります。覚えているのはこれから起きる歴史だけ。時間は勝手に流れ、チャンスが来たらカードをめくって進学・仕事・結婚・投資を選び、実際の歴史的事件が速報で割り込みます。選んだ道によってドットキャラクターの服や家、家族が変わり、2025年に一生をスコアで決算します。",
+      zh: "1950到2000年之间，你会出生在72个国家中的哪里、什么样的家庭，全凭抽签。你记得的只有即将发生的历史。时间自动流逝，机会来临时翻开卡牌，选择升学、工作、婚姻和投资，真实的历史事件会以快讯插入。你的选择会改变像素角色的衣服、房子和家人，到2025年为这一生打分结算。",
+    },
+    url: "https://history-regression.rodrop.workers.dev/",
+    started: { ko: "2026년 12월", en: "December 2026", ja: "2026年12月", zh: "2026年12月" },
+    color: { field: "#f6efe2", ink: "#2b2118", accent: "#a8462a", soft: "#ece2cf" },
+    device: "phone",
+    screen: phone("/shots/history/live.webp", {
+      ko: "라이브 화면. 위에 1969년 9월·1살·0원, 가운데 요람 속 아기가 있는 도트 방, 아래로 흐르는 일상 기록",
+      en: "The live screen: September 1969, age 1, at the top; a pixel room with a baby in a cradle; daily life scrolling below",
+      ja: "ライブ画面。上に1969年9月・1歳・0ウォン、中央にゆりかごの赤ちゃんがいるドットの部屋、下に流れる日常の記録",
+      zh: "实时画面：顶部是1969年9月·1岁·0韩元，中间是摇篮里有婴儿的像素房间，下方是滚动的日常记录",
+    }),
+    features: [
+      {
+        title: { ko: "태어날 곳은 뽑기", en: "Birth is a draw", ja: "生まれる場所は抽選", zh: "出生地靠抽签" },
+        body: {
+          ko: "나라·해·집안 형편·도시와 시골이 차례로 뽑혀요. 커스텀 모드로 직접 정할 수도 있고, 태어나면 '회귀자의 기억 수첩'에 그 나라의 앞날이 적혀 있어요.",
+          en: "Country, year, family means and city or countryside are drawn one by one, or set them yourself in custom mode. A \"regressor's notebook\" lists what lies ahead for that country.",
+          ja: "国・年・家の暮らし向き・都市か田舎かが順に抽選されます。カスタムモードで自分で決めることもでき、生まれると「回帰者の記憶手帳」にその国の未来が書かれています。",
+          zh: "国家、年份、家境、城市还是乡村依次抽出，也可以用自定义模式自己定。出生后，“重生者的记忆手册”里写着这个国家的未来。",
+        },
+        shot: phone("/shots/history/birth.webp", {
+          ko: "1968년 대한민국 전라도 시골 보통 집에 태어난 추첨 결과와 기억 수첩",
+          en: "Draw result: born in 1968 to an ordinary family in rural Jeolla, Korea, with the memory notebook",
+          ja: "1968年、韓国・全羅道の田舎の普通の家に生まれた抽選結果と記憶手帳",
+          zh: "抽签结果：1968年出生在韩国全罗道乡村的普通家庭，以及记忆手册",
+        }),
+      },
+      {
+        title: { ko: "고른 대로 바뀌는 도트 장면", en: "A pixel scene shaped by your choices", ja: "選んだ通りに変わるドット場面", zh: "随选择改变的像素场景" },
+        body: {
+          ko: "형편에 따라 흙집에서 펜트하우스까지, 시대에 따라 라디오에서 평면 TV까지. 직업 옷, 결혼사진, 아이, 빚 독촉장까지 내 선택이 방 안에 그대로 남아요.",
+          en: "From a mud hut to a penthouse as your fortunes change, from radio to flat-screen TV as the decades pass. Work clothes, wedding photos, children, even overdue bills: your choices stay in the room.",
+          ja: "暮らし向きに応じて土の家からペントハウスまで、時代に応じてラジオから薄型テレビまで。仕事着、結婚写真、子ども、督促状まで、選択が部屋にそのまま残ります。",
+          zh: "随家境从土房到顶层公寓，随时代从收音机到平板电视。工作服、结婚照、孩子，甚至催款单，你的选择都留在房间里。",
+        },
+        shot: phone("/shots/history/scenes.webp", {
+          ko: "1952년 흙집의 아기, 1985년 공장 부부, 1998년 회사원 가족, 2018년 펜트하우스 임원 부부의 도트 장면",
+          en: "Pixel scenes: a baby in a 1952 mud hut, a factory couple in 1985, an office family in 1998, an executive couple in a 2018 penthouse",
+          ja: "1952年の土の家の赤ちゃん、1985年の工場勤めの夫婦、1998年の会社員一家、2018年ペントハウスの役員夫婦のドット場面",
+          zh: "像素场景：1952年土房里的婴儿、1985年的工厂夫妻、1998年的上班族一家、2018年顶层公寓里的高管夫妻",
+        }),
+      },
+      {
+        title: { ko: "카드를 뒤집어 고르는 인생", en: "Flip a card, choose a life", ja: "カードをめくって選ぶ人生", zh: "翻牌选择人生" },
+        body: {
+          ko: "시간이 흐르다 기회가 오면 멈추고 카드 세 장이 떠요. 앞선 선택이 몇 해 뒤 이어지는 카드도 있고, 미래를 아는 덕에 투자 힌트가 보이기도 해요.",
+          en: "Time pauses when a chance comes and three cards appear. Some follow on from choices made years earlier, and knowing the future can hint at the right investment.",
+          ja: "時間が流れチャンスが来ると止まり、カードが3枚現れます。数年前の選択の続きになるカードもあり、未来を知っているおかげで投資のヒントが見えることも。",
+          zh: "时间流逝中机会来临时会暂停，出现三张卡牌。有的卡牌接续几年前的选择，因为知道未来，有时还能看到投资提示。",
+        },
+        shot: phone("/shots/history/cards.webp", {
+          ko: "1975년 7살, 세뱃돈 받은 날·이웃집 TV·딱지치기 왕 결정전 카드 세 장",
+          en: "Age 7 in 1975: three cards, New Year money, the neighbour's TV and a ddakji championship",
+          ja: "1975年、7歳。お年玉の日・隣の家のテレビ・めんこ王決定戦の3枚のカード",
+          zh: "1975年7岁：压岁钱、邻居家的电视、拍纸牌王争霸赛三张卡牌",
+        }),
+      },
+      {
+        title: { ko: "웜톤·화이트·다크", en: "Warm, white or dark", ja: "ウォーム・ホワイト・ダーク", zh: "暖色、白色、深色" },
+        body: {
+          ko: "얇은 선과 도트 숫자로 정리한 미니멀 화면. 난이도 세 단계와 화면 색 세 가지를 처음 화면에서 고르고, 결과는 공유 카드와 이어 하기 링크로 나눠요.",
+          en: "A minimal screen of thin lines and pixel numerals. Pick one of three difficulties and three colour themes on the start screen, then share your result as a card or a link to continue the story.",
+          ja: "細い線とドット数字でまとめたミニマルな画面。難易度3段階と画面色3種類をトップで選び、結果は共有カードと続きを遊ぶリンクで分け合えます。",
+          zh: "用细线和像素数字整理的极简画面。在首页选择三档难度和三种配色，结果可以用分享卡片和接续链接分享。",
+        },
+        shot: phone("/shots/history/title.webp", {
+          ko: "처음 화면. 랜덤·커스텀 모드, 난이도, 화면 색 고르기",
+          en: "Start screen with random/custom mode, difficulty and colour theme",
+          ja: "トップ画面。ランダム・カスタムモード、難易度、画面色の選択",
+          zh: "首页：随机/自定义模式、难度和配色选择",
+        }),
+      },
+    ],
+    devNote: {
+      tools: "HTML, CSS, JavaScript, Claude, Claude Code, Cloudflare",
+      idea: {
+        ko: "『재벌집 막내아들』식 회귀 투자에 『70억분의 1』식 랜덤 출생을 섞어, 전 세계 현대사를 한 사람의 생으로 살아 보는 게임",
+        en: "Mixes the \"reborn knowing the future\" investing fantasy with a random-birth lottery, so you live modern world history as one person's life",
+        ja: "「未来を知って生まれ直す」投資ものと、ランダムな出生を混ぜ、世界の現代史を一人の人生として生きてみるゲーム",
+        zh: "把“带着未来记忆重生投资”的设定与随机出生结合，以一个人的一生体验世界现代史",
+      },
+      period: { ko: "2026년 12월부터", en: "since December 2026", ja: "2026年12月から", zh: "自2026年12月起" },
+    },
+    roadmap: [
+      { version: "v0.1", state: "done", label: { ko: "한국 한 나라로 한 생 돌리기", en: "One life in a single country, Korea", ja: "韓国一国で一生を遊ぶ", zh: "只用韩国一个国家跑完一生" } },
+      { version: "v1.0", state: "done", label: { ko: "72개국, 지방, 공유 카드와 이어 하기 링크", en: "72 countries, regions, share cards and continue links", ja: "72か国、地方、共有カードと続きのリンク", zh: "72个国家、地区、分享卡片与接续链接" } },
+      { version: "v1.1", state: "done", label: { ko: "미니멀 화면과 선택 따라 바뀌는 도트 장면", en: "Minimal screens and a pixel scene that follows your choices", ja: "ミニマル画面と選択で変わるドット場面", zh: "极简画面与随选择变化的像素场景" } },
+      { version: "v1.2", state: "doing", label: { ko: "보유 자산 화면, 결산 등급과 노년 초상", en: "Holdings screen, final grade and old-age portrait", ja: "保有資産画面、決算の等級と老年の肖像", zh: "持有资产页面、结算等级与晚年肖像" } },
+      { version: "v2.0", state: "next", label: { ko: "더 정교한 도트 그림과 나라별 소품", en: "Finer pixel art and props for each country", ja: "より緻密なドット絵と国ごとの小物", zh: "更精细的像素画与各国道具" } },
+    ],
+  },
+
   // ───────────────────────── 삼국지 3부작 ─────────────────────────
   {
     id: "sangokushi",
