@@ -521,11 +521,11 @@ const list: Project[] = [
     ],
   },
 
-  // ───────────────────────── 역사 회귀 게임 ─────────────────────────
+  // ───────────────────────── 세계 어딘가의 나 (옛 가제 역사 회귀 게임) ─────────────────────────
   {
     id: "history-regression",
-    name: { ko: "역사 회귀 게임", en: "Back to History", ja: "歴史回帰ゲーム", zh: "历史回归游戏" },
-    latin: "Back to History",
+    name: { ko: "세계 어딘가의 나", en: "Me, Somewhere in the World", ja: "世界のどこかの私", zh: "世界某处的我" },
+    latin: "Somewhere in the World",
     status: "live",
     statusLabel: { ko: "운영 중", en: "Live", ja: "公開中", zh: "已上线" },
     kind: { ko: "회귀 인생 게임", en: "Second-life history game", ja: "回帰人生ゲーム", zh: "重生人生游戏" },
@@ -552,10 +552,10 @@ const list: Project[] = [
     color: { field: "#f6efe2", ink: "#2b2118", accent: "#a8462a", soft: "#ece2cf" },
     device: "phone",
     screen: phone("/shots/history/live.webp", {
-      ko: "라이브 화면. 위에 1969년 9월·1살·0원, 가운데 요람 속 아기가 있는 도트 방, 아래로 흐르는 일상 기록",
-      en: "The live screen: September 1969, age 1, at the top; a pixel room with a baby in a cradle; daily life scrolling below",
-      ja: "ライブ画面。上に1969年9月・1歳・0ウォン、中央にゆりかごの赤ちゃんがいるドットの部屋、下に流れる日常の記録",
-      zh: "实时画面：顶部是1969年9月·1岁·0韩元，中间是摇篮里有婴儿的像素房间，下方是滚动的日常记录",
+      ko: "라이브 화면. 위에 1969년 9월·1살과 재산 상자, 가운데 부모와 요람 속 아기가 있는 도트 방, 아래로 흐르는 일상 기록",
+      en: "The live screen: September 1969, age 1, and a money box at the top; a pixel room with parents and a baby in a cradle; daily life scrolling below",
+      ja: "ライブ画面。上に1969年9月・1歳と財産ボックス、中央に両親とゆりかごの赤ちゃんがいるドットの部屋、下に流れる日常の記録",
+      zh: "实时画面：顶部是1969年9月·1岁和财产框，中间是父母与摇篮里婴儿的像素房间，下方是滚动的日常记录",
     }),
     features: [
       {
@@ -567,10 +567,10 @@ const list: Project[] = [
           zh: "国家、年份、家境、城市还是乡村依次抽出，也可以用自定义模式自己定。出生后，“重生者的记忆手册”里写着这个国家的未来。",
         },
         shot: phone("/shots/history/birth.webp", {
-          ko: "1968년 대한민국 전라도 시골 보통 집에 태어난 추첨 결과와 기억 수첩",
-          en: "Draw result: born in 1968 to an ordinary family in rural Jeolla, Korea, with the memory notebook",
-          ja: "1968年、韓国・全羅道の田舎の普通の家に生まれた抽選結果と記憶手帳",
-          zh: "抽签结果：1968年出生在韩国全罗道乡村的普通家庭，以及记忆手册",
+          ko: "1968년 대한민국 서울 보통 집에 태어난 추첨 결과. 위에 부모가 지켜보는 출생 방",
+          en: "Draw result: born in 1968 to an ordinary family in Seoul, Korea, under a birth-room scene with both parents",
+          ja: "1968年、韓国・ソウルの普通の家に生まれた抽選結果。上に両親が見守る誕生の部屋",
+          zh: "抽签结果：1968年出生在韩国首尔的普通家庭，上方是父母守候的出生房间",
         }),
       },
       {
@@ -597,10 +597,10 @@ const list: Project[] = [
           zh: "时间流逝中机会来临时会暂停，出现三张卡牌。有的卡牌接续几年前的选择，因为知道未来，有时还能看到投资提示。",
         },
         shot: phone("/shots/history/cards.webp", {
-          ko: "1975년 7살, 세뱃돈 받은 날·이웃집 TV·딱지치기 왕 결정전 카드 세 장",
-          en: "Age 7 in 1975: three cards, New Year money, the neighbour's TV and a ddakji championship",
-          ja: "1975年、7歳。お年玉の日・隣の家のテレビ・めんこ王決定戦の3枚のカード",
-          zh: "1975年7岁：压岁钱、邻居家的电视、拍纸牌王争霸赛三张卡牌",
+          ko: "1975년 7살, 도시락 검사·세뱃돈 받은 날·이웃집 TV 카드 세 장",
+          en: "Age 7 in 1975: three cards, lunchbox inspection, New Year money and the neighbour's TV",
+          ja: "1975年、7歳。弁当検査・お年玉の日・隣の家のテレビの3枚のカード",
+          zh: "1975年7岁：便当检查、压岁钱、邻居家的电视三张卡牌",
         }),
       },
       {
@@ -612,7 +612,7 @@ const list: Project[] = [
           zh: "用细线和像素数字整理的极简画面。在首页选择三档难度和三种配色，结果可以用分享卡片和接续链接分享。",
         },
         shot: phone("/shots/history/title.webp", {
-          ko: "처음 화면. 랜덤·커스텀 모드, 난이도, 화면 색 고르기",
+          ko: "처음 화면. 도트 글씨 제목 세계 어딘가의 나, 랜덤·커스텀 모드, 난이도, 화면 색 고르기",
           en: "Start screen with random/custom mode, difficulty and colour theme",
           ja: "トップ画面。ランダム・カスタムモード、難易度、画面色の選択",
           zh: "首页：随机/自定义模式、难度和配色选择",

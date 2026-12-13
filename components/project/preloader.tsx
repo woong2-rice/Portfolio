@@ -13,11 +13,14 @@ import type { Locale } from "@/lib/i18n";
 //   다이아몬드: 야구공이 포물선을 그리며 날아감
 //   재능은 애매하지 않다: 종이에 휘갈긴 낙서를 구겨 던지면 트로피로 바뀜
 //   삼국지 3부작: 칼과 창이 부딪히며 불꽃이 튀고, 그 자리에서 누런 새 하늘(황천)이 열림
+//   세계 어딘가의 나: 도트 지구가 돌다가 위에서 화살표가 '툭' 떨어져 꽂히고, 그 자리에서 물결이 퍼짐
 const HOLD = 1150;
 /** 종이 장면은 그리기·구기기·던지기 세 동작이라 조금 더 길게 */
 const HOLD_PAPER = 1750;
 /** 칼과 창이 부딪히고 → 빛이 갈라지며 새 하늘이 열림 */
 const HOLD_CLASH = 1900;
+/** 지구가 돌다 멈추고 → 화살표가 떨어져 꽂히고 → 물결이 퍼짐 */
+const HOLD_EARTH = 1900;
 const EASE = [0.76, 0, 0.24, 1] as const;
 
 export function Preloader({ project: p, lang }: { project: Project; lang: Locale }) {
@@ -26,7 +29,7 @@ export function Preloader({ project: p, lang }: { project: Project; lang: Locale
 
   useEffect(() => {
     if (reduce) return setShow(false);
-    const t = setTimeout(() => setShow(false), p.id === "same-age" ? HOLD_PAPER : p.id === "sangokushi" ? HOLD_CLASH : HOLD);
+    const t = setTimeout(() => setShow(false), p.id === "same-age" ? HOLD_PAPER : p.id === "sangokushi" ? HOLD_CLASH : p.id === "history-regression" ? HOLD_EARTH : HOLD);
     return () => clearTimeout(t);
   }, [reduce, p.id]);
 
@@ -50,6 +53,7 @@ export function Preloader({ project: p, lang }: { project: Project; lang: Locale
           {p.id === "diamond" && <BallScene />}
           {p.id === "same-age" && <PaperScene />}
           {p.id === "sangokushi" && <ClashScene />}
+          {p.id === "history-regression" && <EarthScene />}
           {!doors && <Title name={name} latin={p.latin} />}
         </motion.div>
       )}
@@ -388,6 +392,149 @@ function ClashScene() {
         黃天
       </motion.p>
     </motion.div>
+  );
+}
+
+/** 세계 어딘가의 나: 120×96 픽셀 캔버스에 코드로 그리는 도트 장면.
+ *  지구가 돌다가 천천히 멈추고 → 위에서 화살표가 떨어져 한 점에 꽂히고(살짝 튕김) → 그 자리에서 물결과 반짝임이 퍼짐.
+ *  "어디서 태어날지 모르는 나"가 세계 어딘가에 콕 찍히는 순간. */
+const EW = 120, EH = 96;
+// 아주 거친 세계 지도(경도 48칸 × 위도 24칸). [열 시작, 열 끝, 행 시작, 행 끝) 사각형을 이어 붙임
+const LAND: [number, number, number, number][] = [
+  [3, 15, 2, 4], [2, 14, 4, 6], [5, 15, 6, 8], [8, 13, 8, 9], [10, 12, 9, 11], // 북아메리카
+  [17, 21, 1, 3], // 그린란드
+  [13, 19, 11, 13], [14, 19, 13, 15], [15, 18, 15, 17], [15, 17, 17, 19], // 남아메리카
+  [24, 26, 2, 3], [23, 29, 3, 6], // 유럽
+  [22, 30, 7, 10], [23, 31, 10, 12], [25, 30, 12, 14], [25, 29, 14, 16], // 아프리카
+  [29, 46, 2, 6], [29, 42, 6, 8], [30, 33, 8, 9], [33, 35, 8, 11], [37, 40, 8, 11], [43, 44, 5, 7], // 아시아
+  [37, 42, 12, 13], [39, 44, 14, 17], // 인도네시아·오스트레일리아
+  [0, 48, 21, 24], // 남극
+];
+function landMask() {
+  const m = new Uint8Array(48 * 24);
+  for (const [c0, c1, r0, r1] of LAND) for (let r = r0; r < r1; r++) for (let c = c0; c < c1; c++) m[r * 48 + c] = 1;
+  return m;
+}
+// 아래를 가리키는 화살표(1 = 몸통, 2 = 밝은 면)
+const ARROW = [
+  "...212...",
+  "...212...",
+  "...212...",
+  "...212...",
+  "...212...",
+  "...212...",
+  "221111111",
+  ".2211111.",
+  "..21111..",
+  "...211...",
+  "....1....",
+];
+function EarthScene() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const cv = ref.current;
+    const ctx = cv?.getContext("2d");
+    if (!cv || !ctx) return;
+    const land = landMask();
+    const INK = "#2b2118", ACC = "#a8462a", ACC2 = "#d26a45";
+    const SEA = ["#3f6f98", "#5b8fbb", "#8ab8da"], GROUND = ["#4f8a3e", "#6fa64e", "#95c46a"], ICE = ["#c9d6de", "#e6edf1", "#ffffff"];
+    const cx = 60, cy = 56, R = 30;
+    const hit = { x: 53, y: 40 }; // 화살표 끝이 닿는 자리(지구 앞면 위쪽)
+    const D = 1700, FALL = 0.5; // 전체 길이(ms), 떨어지는 데 드는 비율
+    // 들어올 때마다 화살표가 꽂히는 땅이 달라짐(북위 30도쯤: 한국·유럽·북아프리카·북아메리카·인도·중국)
+    const TARGETS = [127, 12, 20, -98, 78, 108];
+    const target = (TARGETS[Math.floor(Math.random() * TARGETS.length)] * Math.PI) / 180;
+    const hitLon = Math.atan2((hit.x - cx) / R, Math.sqrt(Math.max(0, 1 - ((hit.x - cx) / R) ** 2 - ((hit.y - cy) / R) ** 2)));
+    const rotEnd = target - hitLon;
+    const t0 = performance.now();
+    let raf = 0;
+    const px = (x: number, y: number, c: string) => { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); };
+
+    const draw = (now: number) => {
+      const k = Math.min(1, (now - t0) / D);
+      ctx.clearRect(0, 0, EW, EH);
+      // 별처럼 흩어진 점 몇 개
+      [[12, 14], [104, 22], [20, 70], [98, 80], [88, 10], [30, 30]].forEach(([x, y], i) => {
+        if ((Math.floor(now / 260) + i) % 3) px(x, y, "#c9b896");
+      });
+      // 지구: 처음엔 빠르게 돌다가 화살표가 닿을 때 멈춤
+      const spin = Math.min(k / FALL, 1);
+      const rot = rotEnd - 2.4 * (1 - spin) * (1 - spin);
+      for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) {
+        const d2 = x * x + y * y;
+        if (d2 > R * R) continue;
+        const nx = x / R, ny = y / R, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+        const lat = Math.asin(-ny), lon = Math.atan2(nx, nz) + rot;
+        const col = (((Math.floor(((lon / (2 * Math.PI)) + 0.5) * 48) % 48) + 48) % 48);
+        const row = Math.min(23, Math.max(0, Math.floor((0.5 - lat / Math.PI) * 24)));
+        const isLand = land[row * 48 + col] === 1;
+        const polar = row >= 21 || row <= 0;
+        // 왼쪽 위에서 비치는 빛 → 3단계 명암
+        const l = -0.55 * nx - 0.6 * ny + 0.58 * nz;
+        const shadeI = l > 0.86 ? 2 : l > 0.2 ? 1 : 0;
+        const pal = polar && isLand ? ICE : isLand ? GROUND : SEA;
+        px(cx + x, cy + y, pal[shadeI]);
+      }
+      // 테두리(픽셀 원)
+      for (let a = 0; a < 360; a += 1) {
+        const r = (a * Math.PI) / 180;
+        px(Math.round(cx + Math.cos(r) * (R + 0.6)), Math.round(cy + Math.sin(r) * (R + 0.6)), INK);
+      }
+      // 화살표: 위에서 떨어짐(가속) → 닿으면 2픽셀 튕김
+      const fk = Math.min(k / FALL, 1);
+      let ay = -14 + (hit.y - 11 + 14) * fk * fk;
+      if (k > FALL) {
+        const b = (k - FALL) / 0.14;
+        if (b < 1) ay -= Math.round(Math.sin(b * Math.PI) * 3);
+      }
+      ay = Math.round(ay);
+      const ax = hit.x - 4;
+      // 떨어지는 동안 꼬리 잔상
+      if (k < FALL) for (let i = 1; i <= 3; i++) for (let yy = 0; yy < 3; yy++) if ((yy + i) % 2) px(hit.x, ay - i * 4 + yy, "#c9b896");
+      ARROW.forEach((row, yy) => row.split("").forEach((ch, xx) => {
+        if (ch === ".") return;
+        px(ax + xx, ay + yy, ch === "2" ? ACC2 : ACC);
+      }));
+      // 화살표 테두리(바깥 한 칸)
+      const on = (xx: number, yy: number) => { const r2 = ARROW[yy]; return !!r2 && xx >= 0 && xx < r2.length && r2[xx] !== "."; };
+      for (let yy = -1; yy <= ARROW.length; yy++) for (let xx = -1; xx <= 9; xx++) {
+        if (on(xx, yy)) continue;
+        if (on(xx + 1, yy) || on(xx - 1, yy) || on(xx, yy + 1) || on(xx, yy - 1)) px(ax + xx, ay + yy, INK);
+      }
+      // 닿은 뒤: 물결(점선 타원 두 겹)과 반짝임
+      if (k > FALL) {
+        const w = (k - FALL) / (1 - FALL);
+        [0, 0.25].forEach((delay, i) => {
+          const q = Math.max(0, Math.min(1, (w - delay) / 0.6));
+          if (q <= 0 || q >= 1) return;
+          const rx = 2 + q * 14, ry = rx * 0.4;
+          for (let a = 0; a < 360; a += 8) {
+            if (((a / 8) | 0) % 2 === i) continue;
+            const r = (a * Math.PI) / 180;
+            px(Math.round(hit.x + Math.cos(r) * rx), Math.round(hit.y + 1 + Math.sin(r) * ry), q < 0.6 ? "#fff6d8" : ACC2);
+          }
+        });
+        if (w < 0.55) [[-9, -6], [9, -5], [-6, 5], [8, 6]].forEach(([dx, dy], i) => {
+          const sx = hit.x + Math.round(dx * (0.6 + w)), sy = hit.y + Math.round(dy * (0.6 + w));
+          const c = i % 2 ? "#e0b862" : "#fff6d8";
+          px(sx, sy, c); px(sx - 1, sy, c); px(sx + 1, sy, c); px(sx, sy - 1, c); px(sx, sy + 1, c);
+        });
+      }
+      if (k < 1) raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  return (
+    <div className="absolute inset-0 grid place-items-center pb-[20svh]">
+      <canvas
+        ref={ref}
+        width={EW}
+        height={EH}
+        className="h-auto w-[min(80vw,30rem)] [image-rendering:pixelated]"
+        style={{ imageRendering: "pixelated" }}
+      />
+    </div>
   );
 }
 
