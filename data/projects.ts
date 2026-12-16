@@ -515,9 +515,11 @@ const list: Project[] = [
     roadmap: [
       { version: "v0.1", state: "done", label: { ko: "노랑·검정 두 색 디자인", en: "Two-colour design in yellow and black", ja: "黄色と黒の2色デザイン", zh: "黄黑双色设计" } },
       { version: "v1.0", state: "done", label: { ko: "사이트 공개, 공유 카드", en: "Site launch with share cards", ja: "サイト公開と共有カード", zh: "网站上线与分享卡片" } },
-      { version: "v1.1", state: "doing", label: { ko: "위키데이터로 인물 1,000명 넘게 늘리기", en: "Growing to 1,000+ people via Wikidata", ja: "ウィキデータで人物を1,000人以上に", zh: "用维基数据扩充到1000多人" } },
-      { version: "v1.2", state: "next", label: { ko: "작품 이미지와 영상 붙이기", en: "Images and videos of their work", ja: "作品の画像と映像を追加", zh: "加入作品图片与视频" } },
-      { version: "v2.0", state: "next", label: { ko: "생일을 넣으면 날짜 단위로 비교", en: "Day-by-day comparison from your birthday", ja: "誕生日から日単位で比較", zh: "输入生日，按天对比" } },
+      { version: "v1.1", state: "done", label: { ko: "위키데이터로 인물 5만 명 넘게 담기", en: "Over 50,000 people via Wikidata", ja: "ウィキデータで人物を5万人以上に", zh: "用维基数据收录5万多人" } },
+      { version: "v1.2", state: "done", label: { ko: "인물 사진과 영상·음악 붙이기", en: "Photos, videos and music for each person", ja: "人物の写真と映像・音楽を追加", zh: "加入人物照片与视频、音乐" } },
+      { version: "v2.0", state: "done", label: { ko: "생일을 넣으면 날짜 단위로 비교", en: "Day-by-day comparison from your birthday", ja: "誕生日から日単位で比較", zh: "输入生日，按天对比" } },
+      { version: "v2.1", state: "doing", label: { ko: "밈이 된 장면 더 모으기", en: "Collecting more viral moments", ja: "ミームになった場面をもっと集める", zh: "收集更多成为热梗的瞬间" } },
+      { version: "v2.2", state: "next", label: { ko: "한국 인물 더 담기", en: "More Korean figures", ja: "韓国の人物をもっと", zh: "收录更多韩国人物" } },
     ],
   },
 
