@@ -961,7 +961,8 @@ const list: Project[] = [
     roadmap: [
       { version: "v0.1", state: "done", label: { ko: "타석·경기·시즌 엔진", en: "Plate, game and season engine", ja: "打席・試合・シーズンのエンジン", zh: "打席、比赛、赛季引擎" } },
       { version: "v0.2", state: "done", label: { ko: "드래프트, FA, 성장, 병역, 퓨처스리그", en: "Draft, FA, growth, service, minors", ja: "ドラフト、FA、成長、兵役、ファーム", zh: "选秀、自由球员、成长、兵役、二军" } },
-      { version: "v0.3", state: "doing", label: { ko: "새 화면 설계와 다시 짓기", en: "New screens and a rebuild", ja: "新しい画面設計と作り直し", zh: "新界面设计与重建" } },
+      { version: "v0.3", state: "done", label: { ko: "저장과 불러오기, 포스트시즌, 국제대회, 새 시즌 넘기기", en: "Saves, postseason, international tournaments, rolling into a new season", ja: "セーブとロード、ポストシーズン、国際大会、新シーズンへの移行", zh: "存档与读档、季后赛、国际赛、进入新赛季" } },
+      { version: "v0.4", state: "doing", label: { ko: "새 화면 설계와 다시 짓기", en: "New screens and a rebuild", ja: "新しい画面設計と作り直し", zh: "新界面设计与重建" } },
       { version: "v1.0", state: "next", label: { ko: "첫 시즌을 끝까지 플레이", en: "Play a full first season", ja: "最初のシーズンを最後までプレイ", zh: "完整玩完第一个赛季" } },
     ],
   },
