@@ -53,9 +53,20 @@
 | # | 작품 (data/projects.ts id) | 저장소 | 상태 |
 |---|---|---|---|
 | 0 | 질문 1 검색 인증 | - | 끝 (HTML 파일 두 개 확인, 값은 빈칸 유지) |
-| 1 | 여행 기록장 (travel-log) | Travel-log | 대기 |
+| 1 | 여행 기록장 (travel-log) | Travel-log | 끝 |
 | 2 | Langsplit (langsplit) | langtrail? | 대기 |
 | 3 | 운세주막 (unse-jumak) | ? | 대기 |
 | 4 | 세계 어딘가의 나 (history-regression) | history-regression | 대기 |
 | 5 | 삼국지 (sangokushi) | samguk-classic | 대기 |
 | 6 | 다이아몬드 (diamond) | diamond-manager | 대기 |
+
+## 1. 여행 기록장 (끝, 2026-12-17)
+
+근거: `woong2-rice/Travel-log` main(20f5c90, 2026-12-17)의 README·`docs/progress.md`·코드.
+- v2.0 '새 디자인과 여행 결산': doing → done. README '2026-12 업데이트 (v3)'에 새 디자인(흰 면, 알약 탭 바, 테마 6개)이 main에 있고, 결산 화면 `js/views/AnalyticsView.js`도 main에 있음.
+- 새로 추가 v2.1 '비행과 탑승권 읽기, 기차·배 같은 다른 이동, 수첩' (done). README에 탑승권 바코드·애플 지갑 파일 읽기, 다른 이동수단, 수첩 탭이 있고 해당 파일(`js/lib/pkpass.js`, `js/views/FlightsView.js`, `NotebookView.js`)이 main에 있음. 미구현 브랜치(feature/unbuilt-items)의 기록도 main에 들어와 있음.
+- '누구나 쓰는 앱으로 공개': v2.1 → v2.2로 번호만 밀고 next 그대로.
+
+우려
+- '누구나 쓰는 앱으로 공개'는 판단이 어려워 그대로 둠. 이메일 코드 로그인·SNS 로그인·회원 탈퇴·휴면 계정 정리, 구글·네이버·saaskr 인증 파일(12/17)이 있어 공개 준비 중으로 보이지만, 공개했다는 기록은 찾지 못함. 네이버 로그인과 개인정보 처리방침은 Travel-log 질문 목록에서 웅님 답 대기.
+- v2.1처럼 버전 번호는 앱 버전이 아니라 로드맵 순서(기존 방식과 같음).
