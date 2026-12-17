@@ -56,7 +56,7 @@
 | 1 | 여행 기록장 (travel-log) | Travel-log | 끝 |
 | 2 | Langsplit (langsplit) | langtrail | 끝 (바꿀 것 없음) |
 | 3 | 운세주막 (unse-jumak) | 찾지 못함 | 확인 못 함 (바꾸지 않음) |
-| 4 | 세계 어딘가의 나 (history-regression) | history-regression | 대기 |
+| 4 | 세계 어딘가의 나 (history-regression) | history-regression | 끝 |
 | 5 | 삼국지 (sangokushi) | samguk-classic | 대기 |
 | 6 | 다이아몬드 (diamond) | diamond-manager | 대기 |
 
@@ -84,3 +84,13 @@
 - 이 작업 환경에서 볼 수 있는 woong2-rice 저장소 13개(munong-upload, sns-boost, underbody, portnote-jp-upload, woong2-rice.github.io, Travel-log, samguk-classic, langtrail, potential, Danjang-s, diamond-manager, Portfolio, history-regression) 가운데 운세주막 저장소가 없음. 배포 주소(unsejumak.pages.dev)도 이 환경에서 접속이 막혀 열어 보지 못함.
 - 그래서 v2.1 '안 행수의 객주와 분야별 사주'(doing), v3.0 '앱으로 출시'(next), 'Closed beta' 표시는 그대로 둠.
 - 다음에 할 일: 운세주막 저장소가 다른 계정이나 다른 이름에 있다면 그 저장소 main으로 같은 점검을 하면 됨. 질문 목록 3번에 적음.
+
+## 4. 세계 어딘가의 나 (끝, 2026-12-17)
+
+근거: `woong2-rice/history-regression` main(1e2d51f, 2026-12-16)의 README·`docs/progress.md`·`wrangler.jsonc`·코드.
+- v1.2 '보유 자산 화면, 결산 등급과 노년 초상': doing → done. `js/ui.js`에 보유 자산 보기 창, 결산 등급(S~D), 노년 초상(`js/scene.js` portrait)이 main에 있음.
+- 새로 추가 v1.3 '다른 사람과 견주는 순위와 결과마다 다른 공유 그림' (doing). 미구현 브랜치에서 만든 서버 코드(`functions/api/rank.js`, `functions/api/og.js`)가 main에 들어와 있지만, `wrangler.jsonc` 주석대로 지금 배포(Workers 정적 파일)에서는 functions가 돌지 않고, 켜는 일은 history-regression 질문 Q1(웅님 계정 설정) 대기라서 '진행 중'으로 둠.
+- v2.0 '더 정교한 도트 그림과 나라별 소품'(next): 그대로. 도트 그림 고퀄화는 그쪽 진행표에서 '뮤즈 몫, 건너뜀'.
+
+우려
+- v1.3은 원래 로드맵에 없던 줄을 저장소 진행표에서 옮긴 것. 서버를 켜지 않기로 하면 빼야 함.
