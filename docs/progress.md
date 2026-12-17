@@ -57,7 +57,7 @@
 | 2 | Langsplit (langsplit) | langtrail | 끝 (바꿀 것 없음) |
 | 3 | 운세주막 (unse-jumak) | 찾지 못함 | 확인 못 함 (바꾸지 않음) |
 | 4 | 세계 어딘가의 나 (history-regression) | history-regression | 끝 |
-| 5 | 삼국지 (sangokushi) | samguk-classic | 대기 |
+| 5 | 삼국지 (sangokushi) | samguk-classic | 끝 |
 | 6 | 다이아몬드 (diamond) | diamond-manager | 대기 |
 
 ## 1. 여행 기록장 (끝, 2026-12-17)
@@ -94,3 +94,14 @@
 
 우려
 - v1.3은 원래 로드맵에 없던 줄을 저장소 진행표에서 옮긴 것. 서버를 켜지 않기로 하면 빼야 함.
+
+## 5. 삼국지 (끝, 2026-12-17)
+
+근거: `woong2-rice/samguk-classic` main(910c54c)의 `games/classic/CLAUDE.md` '단계' 줄, `docs/review/` 단계별 보고, `docs/progress.md`, 코드.
+- C1 '전략 턴'(doing → done), C2 '전쟁'(next → done). CLAUDE.md 단계 줄에 C1·C2 모두 '완료', 보고서 `docs/review/C1_보고.md`·`C2_보고.md`. 코드에 출진·전장·포로 화면(`Sortie.tsx`, `Battle.tsx`, `Captives.tsx`)이 있고 잠긴 명령(`LOCKED`)은 비어 있음.
+- 새로 추가 'C3·C4 외교, 계략, 역사 이벤트와 밸런스'(done). 단계 줄과 `C3_보고.md`·`C4_보고.md` 기준.
+- 1.0 '천하통일까지 완주': next → doing. '1.0 준비'(천하통일 엔딩 `Ending.tsx`, 난이도, 완주 검사)는 완료됐지만 단계 줄의 마지막 '→ 1.0'은 아직 완료 표시가 없고, 저장소 진행표에 '사람이 한 판 끝내 보기'가 웅님 몫으로 남아 있어서 '진행 중'으로 둠.
+- 'II·III 군주제, 장수제'(next): 그대로. `games/`에 classic만 있음. 시리즈 안의 상태 표기(클래식 '개발 중', 군주제·장수제 '화면 설계 완료')도 맞음.
+
+우려
+- 1.0을 '완료'로 볼지(엔딩까지 기능은 다 있음)는 웅님 판단. 지금은 사람이 끝까지 해 본 기록이 없어서 '진행 중'.

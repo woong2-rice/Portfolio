@@ -879,9 +879,10 @@ const list: Project[] = [
     roadmap: [
       { version: "v0", state: "done", label: { ko: "3부작 기획과 세 게임의 화면 설계", en: "Trilogy plan and screen design for all three", ja: "三部作の企画と三作の画面設計", zh: "三部曲策划与三款游戏的画面设计" } },
       { version: "C0", state: "done", label: { ko: "클래식 데이터와 뼈대", en: "Classic: data and skeleton", ja: "クラシック：データと骨組み", zh: "经典：数据与骨架" } },
-      { version: "C1", state: "doing", label: { ko: "클래식 전략 턴 (내정, 인사, AI, 저장)", en: "Classic: strategy turns (domestic, personnel, AI, saves)", ja: "クラシック：戦略ターン（内政、人事、AI、セーブ）", zh: "经典：战略回合（内政、人事、AI、存档）" } },
-      { version: "C2", state: "next", label: { ko: "클래식 전쟁 (출진, 육각 전장, 포로)", en: "Classic: war (marching, hex battles, captives)", ja: "クラシック：戦争（出陣、ヘックス戦場、捕虜）", zh: "经典：战争（出兵、六角战场、俘虏）" } },
-      { version: "1.0", state: "next", label: { ko: "클래식 천하통일까지 완주", en: "Classic: playable through to unification", ja: "クラシック：天下統一まで完走", zh: "经典：可一路玩到统一天下" } },
+      { version: "C1", state: "done", label: { ko: "클래식 전략 턴 (내정, 인사, AI, 저장)", en: "Classic: strategy turns (domestic, personnel, AI, saves)", ja: "クラシック：戦略ターン（内政、人事、AI、セーブ）", zh: "经典：战略回合（内政、人事、AI、存档）" } },
+      { version: "C2", state: "done", label: { ko: "클래식 전쟁 (출진, 육각 전장, 포로)", en: "Classic: war (marching, hex battles, captives)", ja: "クラシック：戦争（出陣、ヘックス戦場、捕虜）", zh: "经典：战争（出兵、六角战场、俘虏）" } },
+      { version: "C3·C4", state: "done", label: { ko: "클래식 외교, 계략, 역사 이벤트와 밸런스", en: "Classic: diplomacy, schemes, historical events and balance", ja: "クラシック：外交、計略、歴史イベントとバランス", zh: "经典：外交、计略、历史事件与平衡" } },
+      { version: "1.0", state: "doing", label: { ko: "클래식 천하통일까지 완주", en: "Classic: playable through to unification", ja: "クラシック：天下統一まで完走", zh: "经典：可一路玩到统一天下" } },
       { version: "II·III", state: "next", label: { ko: "군주제, 장수제 순서로 개발", en: "Then Sovereign, then General", ja: "続いて君主制、武将制", zh: "接着开发君主制、武将制" } },
     ],
   },
