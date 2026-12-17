@@ -55,7 +55,7 @@
 | 0 | 질문 1 검색 인증 | - | 끝 (HTML 파일 두 개 확인, 값은 빈칸 유지) |
 | 1 | 여행 기록장 (travel-log) | Travel-log | 끝 |
 | 2 | Langsplit (langsplit) | langtrail | 끝 (바꿀 것 없음) |
-| 3 | 운세주막 (unse-jumak) | ? | 대기 |
+| 3 | 운세주막 (unse-jumak) | 찾지 못함 | 확인 못 함 (바꾸지 않음) |
 | 4 | 세계 어딘가의 나 (history-regression) | history-regression | 대기 |
 | 5 | 삼국지 (sangokushi) | samguk-classic | 대기 |
 | 6 | 다이아몬드 (diamond) | diamond-manager | 대기 |
@@ -78,3 +78,9 @@
 - v2.0 '음성과 플레이스토어 출시'(next): 맞음. Azure 음성 파일은 아직 만들지 않았고, 플레이스토어 출시 체크리스트는 모두 안 됨(개발자 계정부터).
 - 상태 '테스트 공개 중'도 맞음(친구 공유용 웹 버전).
 - 코드 변경 없음.
+
+## 3. 운세주막 (확인 못 함, 바꾸지 않음, 2026-12-17)
+
+- 이 작업 환경에서 볼 수 있는 woong2-rice 저장소 13개(munong-upload, sns-boost, underbody, portnote-jp-upload, woong2-rice.github.io, Travel-log, samguk-classic, langtrail, potential, Danjang-s, diamond-manager, Portfolio, history-regression) 가운데 운세주막 저장소가 없음. 배포 주소(unsejumak.pages.dev)도 이 환경에서 접속이 막혀 열어 보지 못함.
+- 그래서 v2.1 '안 행수의 객주와 분야별 사주'(doing), v3.0 '앱으로 출시'(next), 'Closed beta' 표시는 그대로 둠.
+- 다음에 할 일: 운세주막 저장소가 다른 계정이나 다른 이름에 있다면 그 저장소 main으로 같은 점검을 하면 됨. 질문 목록 3번에 적음.
