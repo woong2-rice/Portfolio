@@ -40,3 +40,22 @@
 
 - `docs/muse-brief.md`: 사이트가 하는 일, 화면 구성, 작품 7개와 고유 색, 컨셉, 전체 무드, 그림이 쓰이는 곳. 그림·스타일 시안은 만들지 않음.
 - 발견: `README.md` 첫 줄의 "작품 다섯 개"가 지금 7개와 다름. 고치지 않고 기록만 함.
+
+---
+
+# 진행 기록 (다른 작품 로드맵 점검, 2026-12-17~)
+
+브랜치: `claude/portfolio-roadmap-others` (main 병합은 웅 확인 후)
+기준: `claude/portfolio-roadmap-fixes`는 이미 main에 병합돼 있어서(병합 커밋 cea8f82), 그보다 앞선 main(5c4c6e9)에서 갈라 만듦. roadmap-fixes의 문서·변경은 모두 들어 있음.
+판단 기준: 각 작품 저장소의 main. main에 병합되지 않은 브랜치 기능은 '완료'로 치지 않음. 확인 못 한 항목은 바꾸지 않고 여기 적음.
+재시작하면 아래 표에서 '끝'인 작품은 건너뛰기.
+
+| # | 작품 (data/projects.ts id) | 저장소 | 상태 |
+|---|---|---|---|
+| 0 | 질문 1 검색 인증 | - | 끝 (HTML 파일 두 개 확인, 값은 빈칸 유지) |
+| 1 | 여행 기록장 (travel-log) | Travel-log | 대기 |
+| 2 | Langsplit (langsplit) | langtrail? | 대기 |
+| 3 | 운세주막 (unse-jumak) | ? | 대기 |
+| 4 | 세계 어딘가의 나 (history-regression) | history-regression | 대기 |
+| 5 | 삼국지 (sangokushi) | samguk-classic | 대기 |
+| 6 | 다이아몬드 (diamond) | diamond-manager | 대기 |
