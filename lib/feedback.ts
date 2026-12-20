@@ -6,7 +6,7 @@ export const FEEDBACK = {
   key: "sb_publishable_Q5LoKBKG0YtgZivMORFTsQ_jXfF_0pB",
 };
 
-export const feedbackApps = ["launchpad", "travel-log", "langsplit", "unse-jumak", "diamond", "same-age"] as const;
+export const feedbackApps = ["launchpad", "travel-log", "langsplit", "unse-jumak", "diamond", "same-age", "kawise"] as const;
 export type FeedbackApp = (typeof feedbackApps)[number];
 export const feedbackKinds = ["bug", "idea", "praise", "other"] as const;
 export type FeedbackKind = (typeof feedbackKinds)[number];
