@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
-import { Plane, Trophy } from "lucide-react";
+import { CarFront, Check, Plane, Trophy } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Project } from "@/data/projects";
 import type { Locale } from "@/lib/i18n";
@@ -14,6 +14,7 @@ import type { Locale } from "@/lib/i18n";
 //   재능은 애매하지 않다: 종이에 휘갈긴 낙서를 구겨 던지면 트로피로 바뀜
 //   삼국지 3부작: 칼과 창이 부딪히며 불꽃이 튀고, 그 자리에서 누런 새 하늘(황천)이 열림
 //   세계 어딘가의 나: 도트 지구가 돌다가 위에서 화살표가 '툭' 떨어져 꽂히고, 그 자리에서 물결이 퍼짐
+//   카와이즈: 차 두 대가 양쪽에서 들어와 나란히 서고, 한쪽에 확인 표시가 찍힘
 const HOLD = 1150;
 /** 종이 장면은 그리기·구기기·던지기 세 동작이라 조금 더 길게 */
 const HOLD_PAPER = 1750;
@@ -54,6 +55,7 @@ export function Preloader({ project: p, lang }: { project: Project; lang: Locale
           {p.id === "same-age" && <PaperScene />}
           {p.id === "sangokushi" && <ClashScene />}
           {p.id === "history-regression" && <EarthScene />}
+          {p.id === "kawise" && <CompareScene color={p.color} />}
           {!doors && <Title name={name} latin={p.latin} />}
         </motion.div>
       )}
@@ -98,6 +100,36 @@ function PlaneScene() {
         <Plane x={-28} y={-28} width={56} height={56} strokeWidth={1.6} fill="currentColor" />
       </Follow>
     </svg>
+  );
+}
+
+/** 카와이즈: 차 두 대가 양쪽에서 들어와 나란히 서고, 한쪽에 확인 표시가 찍힘 */
+function CompareScene({ color }: { color: Project["color"] }) {
+  return (
+    <div className="absolute inset-x-0 top-[26svh] flex justify-center gap-[clamp(1.5rem,6vw,5rem)]">
+      {[-1, 1].map((side) => (
+        <motion.div
+          key={side}
+          className="relative"
+          initial={{ x: side * 420, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <CarFront className="size-[clamp(6rem,18vw,12rem)]" strokeWidth={1.2} />
+          {side === 1 && (
+            <motion.span
+              className="absolute -right-3 -top-3 grid size-12 place-items-center rounded-full text-white"
+              style={{ backgroundColor: color.accent }}
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.55, duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
+            >
+              <Check className="size-7" strokeWidth={3} />
+            </motion.span>
+          )}
+        </motion.div>
+      ))}
+    </div>
   );
 }
 

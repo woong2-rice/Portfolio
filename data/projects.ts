@@ -640,6 +640,108 @@ const list: Project[] = [
     ],
   },
 
+  // ───────────────────────── 카와이즈 ─────────────────────────
+  {
+    id: "kawise",
+    name: { ko: "카와이즈", en: "Kawise", ja: "カワイズ", zh: "Kawise" },
+    latin: "Kawise",
+    status: "live",
+    statusLabel: { ko: "시험 공개 중", en: "Trial release", ja: "試験公開中", zh: "试用公开中" },
+    kind: { ko: "자동차 구매 전 비교 도구", en: "Pre-purchase car comparison tool", ja: "車の購入前比較ツール", zh: "购车前对比工具" },
+    tagline: {
+      ko: "계약하기 전에, 차부터 비교",
+      en: "Compare the cars before you sign",
+      ja: "契約する前に、まず車を比べる",
+      zh: "签约之前，先把车比清楚",
+    },
+    oneLine: {
+      ko: "차를 계약하기 직전, 세금·검사·법규·리콜을 나란히 본다",
+      en: "Taxes, inspections, road rules and recalls side by side, right before you sign",
+      ja: "契約の直前に、税金・車検・法規・リコールを並べて見る",
+      zh: "签约前一刻，把税费、年检、法规和召回并排来看",
+    },
+    summary: {
+      ko: "국산차와 수입차를 최대 6대까지 담아, 한국 기준의 자동차세·취득세, 정기검사 주기, 고속도로 1차로 통행, 리콜 이력을 한 표로 비교해요. 숫자마다 출처와 확인한 날짜가 붙고, 공식 출처로 확인하지 못한 값은 채워 넣지 않고 '미확인'으로 둬요. 아직 자료가 비어 있는 차가 많은 시험 공개판이고, 계약 전에는 꼭 직접 확인해야 하는 참고용이에요.",
+      en: "Pick up to six Korean or imported cars and compare Korean vehicle and acquisition taxes, inspection intervals, highway lane rules and recall history in one table. Figures carry their source and the date they were checked, and anything not confirmed by an official source stays marked \"unverified\" instead of being filled in. This is a trial release with many cars still missing data, for reference only. Korean only for now.",
+      ja: "国産車・輸入車を最大6台まで選び、韓国の自動車税・取得税、定期検査の周期、高速道路の車線ルール、リコール履歴を一つの表で比べます。数字には出典と確認日が付き、公式の出典で確認できない値は埋めずに「未確認」のままにします。まだデータのない車も多い試験公開版で、参考用です。今は韓国語のみです。",
+      zh: "最多选择六辆韩国国产车或进口车，在一张表里对比韩国的汽车税、购置税、定期检验周期、高速公路车道规定和召回记录。数字附有出处和核实日期，无法用官方来源确认的数值不会填写，而是标为“未确认”。目前是试用版，不少车型还缺少数据，仅供参考。暂时只有韩语。",
+    },
+    url: "https://kawise.pages.dev/",
+    started: { ko: "2026년 12월", en: "December 2026", ja: "2026年12月", zh: "2026年12月" },
+    color: { field: "#e8effc", ink: "#141b29", accent: "#1a63d8", soft: "#d9e5fa" },
+    device: "phone",
+    screen: phone("/shots/kawise/compare.webp", {
+      ko: "카와이즈 비교 화면. 타스만과 쏘렌토의 법적 차종, 고속도로 1차로, 검사 주기, 자동차세, 취득세율이 나란히 놓인 표",
+      en: "Kawise comparison table: legal class, highway lane rule, inspection interval and taxes for two cars side by side",
+      ja: "カワイズの比較画面。2台の法的な車種、高速道路の車線、検査周期、税金が並んだ表",
+      zh: "Kawise 对比页面：两辆车的法定车型、高速车道规定、检验周期和税费并排列出",
+    }),
+    features: [
+      {
+        title: { ko: "세대까지 골라 담기", en: "Pick the exact generation", ja: "世代まで選んで入れる", zh: "精确到代际来选车" },
+        body: {
+          ko: "브랜드, 차종, 세대 순서로 고르거나 이름으로 찾아요. 담은 차들은 링크 하나로 그대로 보낼 수 있어요.",
+          en: "Go from brand to model to generation, or search by name. Share your whole shortlist with a single link.",
+          ja: "ブランド、車種、世代の順に選ぶか、名前で検索します。選んだ車はリンク一つでそのまま送れます。",
+          zh: "按品牌、车型、代际依次选择，或直接搜索名称。选好的车可以用一个链接原样分享。",
+        },
+        shot: phone("/shots/kawise/home.webp", {
+          ko: "카와이즈 첫 화면. 국산·수입 선택과 브랜드 여섯 칸, 아래에 비교함",
+          en: "Kawise home: domestic or imported switch, six brand tiles and the compare basket below",
+          ja: "カワイズのトップ画面。国産・輸入の切り替えと六つのブランド、下に比較ボックス",
+          zh: "Kawise 首页：国产/进口切换、六个品牌格子，下方是对比栏",
+        }),
+      },
+      {
+        title: { ko: "살 때와 탈 때의 비용", en: "The cost to buy and to keep", ja: "買う時と乗る間の費用", zh: "买车与养车的费用" },
+        body: {
+          ko: "기본 가격에 취득세를 더해 보고, 3·5·10년 동안 낼 자동차세와 검사 받는 해를 시간 순서로 봐요. 기름값을 넣으면 1년 연료비도 나와요.",
+          en: "See the base price with acquisition tax added, then the yearly tax and inspection years over 3, 5 or 10 years. Enter a fuel price for a yearly fuel estimate.",
+          ja: "基本価格に取得税を足し、3・5・10年の自動車税と検査の年を時系列で見られます。燃料単価を入れると1年の燃料費も出ます。",
+          zh: "在基础价格上加上购置税，再按时间查看3、5、10年内的汽车税和检验年份。输入油价还能估算一年的燃料费。",
+        },
+        shot: phone("/shots/kawise/cost.webp", {
+          ko: "비용 화면. 두 차의 기본 가격과 취득세 표, 그 아래 5년 보유 타임라인",
+          en: "Cost screen: base price and acquisition tax for two cars, with a five-year timeline below",
+          ja: "費用画面。2台の基本価格と取得税の表、その下に5年の保有タイムライン",
+          zh: "费用页面：两辆车的基础价格与购置税表，下方是五年持有时间线",
+        }),
+      },
+      {
+        title: { ko: "계약 전 매물 점검", en: "Check the car before signing", ja: "契約前の車両チェック", zh: "签约前检查车源" },
+        body: {
+          ko: "공표된 리콜과 무상수리, 자주 알려진 고장을 체크리스트로 봐요. 리콜 자료가 없는 차는 '없음'이 아니라 '미확인'으로 알려 줘요.",
+          en: "Published recalls, free repairs and known faults as a checklist. A car with no recall data is shown as \"unverified\", never as \"none\".",
+          ja: "公表されたリコールや無償修理、よく知られた故障をチェックリストで確認します。リコールの資料がない車は「なし」ではなく「未確認」と表示します。",
+          zh: "把已公布的召回、免费维修和常见故障列成清单。没有召回数据的车会显示“未确认”，而不是“无”。",
+        },
+        shot: phone("/shots/kawise/inspect.webp", {
+          ko: "매물 점검 화면. 생산 연월 입력 칸과 리콜·고질병 체크리스트",
+          en: "Inspection screen: production month field and a checklist of recalls and known faults",
+          ja: "車両チェック画面。生産年月の入力欄とリコール・持病のチェックリスト",
+          zh: "车源检查页面：生产年月输入框，以及召回和常见故障清单",
+        }),
+      },
+    ],
+    devNote: {
+      tools: "TypeScript, Vite, Claude Code, GitHub Actions, Cloudflare",
+      idea: {
+        ko: "차를 산 뒤가 아니라 계약서에 도장을 찍기 직전만 돕는 도구. 모르는 숫자는 지어내지 않고 모른다고 말하기",
+        en: "A tool for the moment right before you sign, not for after you buy. When a number is unknown, it says so instead of guessing",
+        ja: "買った後ではなく、契約書に印を押す直前だけを助ける道具。わからない数字は作らず、わからないと伝える",
+        zh: "只帮助签约前那一刻、而不是买车之后的工具。不知道的数字就说不知道，绝不编造",
+      },
+      period: { ko: "2026년 12월부터", en: "since December 2026", ja: "2026年12月から", zh: "自2026年12月起" },
+    },
+    roadmap: [
+      { version: "v0.1", state: "done", label: { ko: "픽업트럭 법규·세금 비교와 보유 타임라인", en: "Pickup rules, taxes and an ownership timeline", ja: "ピックアップの法規・税金比較と保有タイムライン", zh: "皮卡法规、税费对比与持有时间线" } },
+      { version: "v0.2", state: "done", label: { ko: "수입차까지 넓히고 다섯 탭으로 다시 짓기", en: "Imported cars and a rebuilt five-tab layout", ja: "輸入車まで広げ、五つのタブに作り直し", zh: "扩展到进口车，重建为五个标签页" } },
+      { version: "v0.3", state: "done", label: { ko: "시험 공개", en: "Trial release", ja: "試験公開", zh: "试用公开" } },
+      { version: "v0.4", state: "doing", label: { ko: "비어 있는 리콜·가격 자료 채우기", en: "Filling in missing recall and price data", ja: "足りないリコール・価格データの補充", zh: "补全缺失的召回与价格数据" } },
+      { version: "v1.0", state: "next", label: { ko: "검색에도 나오는 정식 공개", en: "Full public release", ja: "正式公開", zh: "正式公开" } },
+    ],
+  },
+
   // ───────────────────────── 삼국지 3부작 ─────────────────────────
   {
     id: "sangokushi",
