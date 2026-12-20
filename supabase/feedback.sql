@@ -5,7 +5,7 @@
 create table if not exists public.feedback (
   id          bigint generated always as identity primary key,
   created_at  timestamptz not null default now(),
-  app         text not null check (app in ('launchpad','travel-log','langsplit','unse-jumak','diamond','same-age')),
+  app         text not null check (app in ('launchpad','travel-log','langsplit','unse-jumak','diamond','same-age','kawise')),
   kind        text not null default 'other' check (kind in ('bug','idea','praise','other')),
   message     text not null check (char_length(message) between 1 and 2000),
   contact     text check (contact is null or char_length(contact) <= 200),
