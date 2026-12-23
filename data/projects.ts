@@ -178,7 +178,7 @@ const list: Project[] = [
     roadmap: [
       { version: "v1.0", state: "done", label: { ko: "지도 색칠과 연표", en: "Map painting and timeline", ja: "地図の塗り分けと年表", zh: "地图上色与时间线" } },
       { version: "v1.1", state: "done", label: { ko: "로그인, 폰과 PC 동기화, 사진 저장", en: "Sign-in, phone–PC sync, photos", ja: "ログイン、スマホとPCの同期、写真保存", zh: "登录、手机电脑同步、照片保存" } },
-      { version: "v2.0", state: "doing", label: { ko: "새 디자인과 여행 결산", en: "New design and travel summary", ja: "新デザインと旅の決算", zh: "全新设计与旅行总结" } },
+      { version: "v2.0", state: "done", label: { ko: "새 디자인과 여행 결산", en: "New design and travel summary", ja: "新デザインと旅の決算", zh: "全新设计与旅行总结" } },
       { version: "v2.1", state: "next", label: { ko: "누구나 쓰는 앱으로 공개", en: "Open to everyone", ja: "誰でも使えるアプリとして公開", zh: "向所有人开放" } },
     ],
   },
