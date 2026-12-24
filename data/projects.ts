@@ -604,10 +604,10 @@ const list: Project[] = [
           zh: "时间流逝中机会来临时会暂停，出现三张卡牌。有的卡牌接续几年前的选择，因为知道未来，有时还能看到投资提示。",
         },
         shot: phone("/shots/history/cards.webp", {
-          ko: "1975년 7살, 도시락 검사·세뱃돈 받은 날·이웃집 TV 카드 세 장",
-          en: "Age 7 in 1975: three cards, lunchbox inspection, New Year money and the neighbour's TV",
-          ja: "1975年、7歳。弁当検査・お年玉の日・隣の家のテレビの3枚のカード",
-          zh: "1975年7岁：便当检查、压岁钱、邻居家的电视三张卡牌",
+          ko: "1975년 7살, 딱지치기 왕 결정전·도시락 검사·학원 고르기 카드 세 장",
+          en: "Age 7 in 1975: three cards, a ttakji championship, lunchbox inspection and choosing an after-school class",
+          ja: "1975年、7歳。めんこ王決定戦・弁当検査・習い事選びの3枚のカード",
+          zh: "1975年7岁：拍纸牌大王赛、便当检查、挑选补习班三张卡牌",
         }),
       },
       {
@@ -779,10 +779,10 @@ const list: Project[] = [
     color: { field: "#141a16", ink: "#ece4cc", accent: "#d8be7e", soft: "#22362d" },
     device: "laptop",
     screen: wide("/shots/sangokushi/classic-strategy.webp", {
-      ko: "삼국지: 군웅 전략 화면. 왼쪽은 도시를 잇는 지도, 오른쪽은 낙양의 수치와 소속 무장 표",
-      en: "Warlords strategy screen: a map of linked cities on the left, Luoyang's figures and officers on the right",
-      ja: "群雄の戦略画面。左に都市を結ぶ地図、右に洛陽の数値と所属武将の表",
-      zh: "群雄战略画面：左侧是城市连线地图，右侧是洛阳的数值与所属武将表",
+      ko: "삼국지: 군웅 전략 화면. 왼쪽은 세력 색으로 칠한 지도, 오른쪽은 낙양의 수치와 소속 무장 표",
+      en: "Warlords strategy screen: a map painted in faction colours on the left, Luoyang's figures and officers on the right",
+      ja: "群雄の戦略画面。左に勢力色で塗った地図、右に洛陽の数値と所属武将の表",
+      zh: "群雄战略画面：左侧是按势力上色的地图，右侧是洛阳的数值与所属武将表",
     }),
     features: [],
     series: [
