@@ -90,7 +90,7 @@ function Exhibit({ project: p, lang, tone, first }: { project: Project; lang: Lo
               {ui.showcase.visit[lang]} <ArrowUpRight aria-hidden />
               <span className="sr-only">: {p.name[lang]}, {ui.showcase.newTab[lang]}</span>
             </a>
-          ) : (
+          ) : p.hideVisit ? null : (
             <span aria-disabled className={cn(buttonVariants(), "pointer-events-none opacity-35")}>
               {ui.showcase.visit[lang]}
               <span className="sr-only">: {ui.showcase.notYet[lang]}</span>
