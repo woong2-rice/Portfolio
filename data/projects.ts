@@ -397,8 +397,8 @@ const list: Project[] = [
       { version: "v1.1", state: "done", label: { ko: "궁합, 토정비결, 신년운세, 길일 달력", en: "Compatibility, almanac, new-year fortune, lucky days", ja: "相性、土亭秘訣、新年運勢、吉日カレンダー", zh: "合婚、土亭秘诀、新年运势、吉日历" } },
       { version: "v1.2", state: "done", label: { ko: "하밀의 타로와 나그네의 꿈풀이", en: "Hamil's tarot and the wanderer's dreams", ja: "ハミルのタロットと旅人の夢占い", zh: "哈米尔的塔罗与旅人的解梦" } },
       { version: "v2.0", state: "done", label: { ko: "새 디자인: 여섯 방과 차림표", en: "New design: six rooms and their menus", ja: "新デザイン：六つの部屋と献立", zh: "新设计：六个房间与菜单" } },
-      { version: "v2.1", state: "doing", label: { ko: "안 행수의 객주와 분야별 사주", en: "Merchant An's room and topic readings", ja: "安行首の客主と分野別四柱", zh: "安行首客栈与分领域四柱" } },
-      { version: "v3.0", state: "next", label: { ko: "앱으로 출시", en: "Release as an app", ja: "アプリとしてリリース", zh: "作为应用发布" } },
+      { version: "v2.1", state: "done", label: { ko: "안 행수의 객주와 분야별 사주", en: "Merchant An's room and topic readings", ja: "安行首の客主と分野別四柱", zh: "安行首客栈与分领域四柱" } },
+      { version: "v3.0", state: "doing", label: { ko: "앱으로 출시", en: "Release as an app", ja: "アプリとしてリリース", zh: "作为应用发布" } },
     ],
   },
 
