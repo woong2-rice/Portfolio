@@ -520,7 +520,7 @@ const list: Project[] = [
       { version: "v1.2", state: "done", label: { ko: "인물 사진과 영상·음악 붙이기", en: "Photos, videos and music for each person", ja: "人物の写真と映像・音楽を追加", zh: "加入人物照片与视频、音乐" } },
       { version: "v2.0", state: "done", label: { ko: "생일을 넣으면 날짜 단위로 비교", en: "Day-by-day comparison from your birthday", ja: "誕生日から日単位で比較", zh: "输入生日，按天对比" } },
       { version: "v2.1", state: "doing", label: { ko: "밈이 된 장면 더 모으기", en: "Collecting more viral moments", ja: "ミームになった場面をもっと集める", zh: "收集更多成为热梗的瞬间" } },
-      { version: "v2.2", state: "next", label: { ko: "한국 인물 더 담기", en: "More Korean figures", ja: "韓国の人物をもっと", zh: "收录更多韩国人物" } },
+      { version: "v2.2", state: "done", label: { ko: "한국 인물 더 담기", en: "More Korean figures", ja: "韓国の人物をもっと", zh: "收录更多韩国人物" } },
     ],
   },
 
