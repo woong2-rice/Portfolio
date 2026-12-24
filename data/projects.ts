@@ -55,6 +55,8 @@ export type Project = {
   oneLine: L;
   summary: L;
   url?: string;
+  /** 공개 전 작품에서 메인의 흐린 Visit Live 버튼까지 아예 빼고 싶을 때 */
+  hideVisit?: boolean;
   started: L;
   /** 각 작품이 가진 고유 색: 상세 페이지와 들어갈 때 애니메이션의 바탕 */
   color: { field: string; ink: string; accent: string; soft: string };
@@ -671,7 +673,7 @@ const list: Project[] = [
       ja: "国産車も輸入車も一緒に選び、韓国の自動車税・取得税、定期検査の周期、高速道路の車線ルール、リコール履歴を一つの表で比べます。数字には出典と確認日が付き、公式の出典で確認できない値は埋めずに「未確認」のままにします。まだ開発中の試験版でデータのない車も多く、参考用です。今は韓国語のみです。",
       zh: "把韩国国产车和进口车放在一起，在一张表里对比韩国的汽车税、购置税、定期检验周期、高速公路车道规定和召回记录。数字附有出处和核实日期，无法用官方来源确认的数值不会填写，而是标为“未确认”。目前仍是开发中的试用版，不少车型还缺少数据，仅供参考。暂时只有韩语。",
     },
-    url: "https://kawise.pages.dev/",
+    hideVisit: true,
     started: { ko: "2026년 12월", en: "December 2026", ja: "2026年12月", zh: "2026年12月" },
     color: { field: "#e8effc", ink: "#141b29", accent: "#1a63d8", soft: "#d9e5fa" },
     device: "phone",
