@@ -5,6 +5,14 @@ import { IphoneFrame } from "@/components/device/iphone-frame";
 import { Fragment, ScreenContent } from "@/components/project-screen";
 
 // 플레이스토어 홍보 이미지처럼: 키 큰 판마다 굵은 제목 한 줄, 짧은 설명, 아래로 잘려 나가는 폰 화면.
+// 이름이 문장으로 끝나는 작품은 일본어·중국어에서 뒷말과 붙어 읽혀서 따옴표로 묶어요.
+function nameInSentence(p: Project, lang: Locale) {
+  if (p.id !== "same-age") return p.name[lang];
+  if (lang === "ja") return `「${p.name.ja}」`;
+  if (lang === "zh") return `“${p.name.zh}”`;
+  return p.name[lang];
+}
+
 // 판 바탕은 그 작품의 색과 한 단계 옅은 색을 번갈아 씁니다.
 export function FeatureStrip({ project: p, lang }: { project: Project; lang: Locale }) {
   const tones = [p.color.field, p.color.soft];
@@ -12,7 +20,7 @@ export function FeatureStrip({ project: p, lang }: { project: Project; lang: Loc
     <section aria-labelledby="features-title" className="py-[clamp(6rem,10vw,10rem)]">
       <div className="frame">
         <h2 id="features-title" data-r className="head max-w-[20ch]">
-          {p.name[lang]}
+          {nameInSentence(p, lang)}
           {ui.detail.features[lang]}
         </h2>
       </div>
