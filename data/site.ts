@@ -104,7 +104,7 @@ export const ui = {
     what: { ko: "바이브 코딩으로 만든 작품들", en: "Things made by vibe coding", ja: "バイブコーディングで作った作品", zh: "用氛围编程做出的作品" },
   },
   detail: {
-    visit: { ko: "라이브 사이트 방문하기", en: "Visit the live site", ja: "公開サイトへ", zh: "访问上线网站" },
+    visit: { ko: "라이브 사이트 방문하기", en: "Visit the live site", ja: "公開サイトへ", zh: "访问网站" },
     soon: { ko: "공개되면 여기서 바로 열 수 있어요.", en: "Once it's public you can open it from here.", ja: "公開されたらここからすぐ開けます。", zh: "公开后可以直接从这里打开。" },
     started: { ko: "시작", en: "started", ja: "開始", zh: "开始" },
     features: { ko: "에서 할 수 있는 것", en: ": what you can do", ja: "でできること", zh: "能做什么" },

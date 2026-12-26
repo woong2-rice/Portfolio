@@ -73,7 +73,7 @@ function Title({ name, latin }: { name: string; latin: string }) {
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
       {name}
-      {latin !== name && <span className="block text-[0.3em] font-semibold tracking-[-0.02em] opacity-70">{latin}</span>}
+      {!name.includes(latin) && <span className="block text-[0.3em] font-semibold tracking-[-0.02em] opacity-70">{latin}</span>}
     </motion.p>
   );
 }

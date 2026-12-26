@@ -98,7 +98,7 @@ const list: Project[] = [
     },
     summary: {
       ko: "긴 글 대신 지도를 칠해요. 시·군·구 256곳과 세계 지도 위에 다녀온 곳을 남기면 횟수만큼 색이 짙어지고, 같은 기록이 연표와 여행 결산으로도 정리돼요. 폰과 PC에서 같은 계정으로 이어서 씁니다.",
-      en: "Paint a map instead of writing long entries. Mark places across Korea's 256 cities and counties or anywhere in the world, and each visit deepens the colour. The same records become a timeline and a summary of your travel life, synced between phone and PC.",
+      en: "Paint a map instead of writing long entries. Mark places across Korea's 256 cities, counties and districts or anywhere in the world, and each visit deepens the colour. The same records become a timeline and a summary of your travel life, synced between phone and PC on the same account.",
       ja: "長い文章の代わりに地図を塗ります。韓国の市・郡・区256か所や世界地図に訪れた場所を残すと、回数に応じて色が濃くなり、同じ記録が年表と旅の決算にもまとまります。スマホとPCで同じアカウントのまま使えます。",
       zh: "不写长篇游记，而是给地图上色。在韩国256个市郡区和世界地图上记下去过的地方，次数越多颜色越深，同一份记录还会整理成时间线和旅行总结。手机和电脑用同一个账号同步。",
     },
@@ -146,7 +146,7 @@ const list: Project[] = [
         title: { ko: "연표로 다시 보는 여행", en: "Your trips as a timeline", ja: "年表で振り返る旅", zh: "用时间线回看旅行" },
         body: {
           ko: "같은 기록이 해마다 묶인 연표가 돼요. 지역, 동행, 장소로 바로 찾을 수 있어요.",
-          en: "The same records become a timeline grouped by year, searchable by place or companion.",
+          en: "The same records become a timeline grouped by year, searchable by region, companion or place.",
           ja: "同じ記録が年ごとの年表になります。地域・同行者・場所ですぐに探せます。",
           zh: "同一份记录按年份整理成时间线，可按地区、同行者、地点搜索。",
         },
@@ -208,7 +208,7 @@ const list: Project[] = [
     },
     summary: {
       ko: "이야기마다 다른 세계가 외국어로 말을 걸어와요. 문자와 메모, 편지와 뉴스를 읽고 카드를 좌우로 넘겨 대답하면 이야기가 갈라져요. 새 이야기와 새 언어가 계속 서가에 더해지고, 대사는 시험에 자주 나오는 어휘로 썼어요.",
-      en: "Every story is a different world that speaks to you in another language. Read texts, memos, letters and news, then swipe left or right to answer and the story branches. New stories and languages keep joining the shelf, and the lines are written with common exam vocabulary.",
+      en: "Every story is a different world that speaks to you in another language. Read text messages, memos, letters and news, then swipe left or right to answer and the story branches. New stories and languages keep joining the shelf, and the lines are written with common exam vocabulary.",
       ja: "物語ごとに違う世界が外国語で話しかけてきます。メッセージやメモ、手紙やニュースを読み、カードを左右にめくって答えると物語が分かれていきます。新しい物語と言語が本棚に増え続け、セリフは試験によく出る語彙で書いています。",
       zh: "每个故事都是一个用外语和你说话的不同世界。读短信、备忘录、信件和新闻，左右滑动卡片作答，故事就会分岔。书架上会不断加入新的故事和语言，台词选用考试常见词汇。",
     },
@@ -235,7 +235,7 @@ const list: Project[] = [
           ko: "카드를 왼쪽이나 오른쪽으로 넘기면 그게 대답이에요. 제대로 읽어야 게이지를 지킬 수 있어요.",
           en: "Swipe left or right and that is your reply. Read carefully or the gauges fall.",
           ja: "カードを左か右にめくれば、それが答えです。しっかり読まないとゲージを守れません。",
-          zh: "向左或向右滑动卡片就是你的回答。读不懂，各项指标就守不住。",
+          zh: "向左或向右滑动卡片就是你的回答。要读懂，才能守住各项指标。",
         },
         shot: phone("/shots/langsplit/biscuit.webp", {
           ko: "강아지 Biscuit이 공을 물고 온 카드", en: "A card where Biscuit the dog brings a ball", ja: "犬のBiscuitがボールを持ってきたカード", zh: "小狗Biscuit叼来网球的卡片",
@@ -319,9 +319,9 @@ const list: Project[] = [
     },
     summary: {
       ko: "숯빛 주막에 방마다 다른 풀이꾼이 앉아 있어요. 명리 박사는 여덟 글자와 대운으로 당신의 이야기를, 하밀은 직접 뽑은 타로를, 나그네는 간밤의 꿈을, 월하는 두 사람의 인연을, 서운 영감은 새해 책력을 풀어 줘요. 안 행수는 재물의 흐름을 짚어 주고, 마의 할멈은 함께 사는 개와 고양이의 기운을 읽어 줘요. 방을 고르면 그 풀이꾼의 차림표가 나오고, 메뉴를 고르면 풀이가 시작돼요. 풀이는 논문과 고전 원문을 근거로 썼어요.",
-      en: "A charcoal-lit inn with a different reader in every room. The scholar reads your story from eight characters and ten-year cycles, Hamil reads tarot you draw yourself, the wanderer reads last night's dream, Wolha reads two people's bond, and old Seoun turns the pages of the new year's almanac. Merchant An traces the flow of your money, and Granny Maui reads the energy of the dogs and cats you live with. Pick a room to see that reader's menu, then pick a dish to begin. Readings are grounded in papers and classical sources.",
+      en: "A charcoal-lit inn with a different reader in every room. The Bazi scholar reads your story from eight characters and ten-year cycles, Hamil reads tarot you draw yourself, the wanderer reads last night's dream, Wolha reads two people's bond, and old Seoun turns the pages of the new year's almanac. Master An traces the flow of your money, and Granny Maui reads the energy of the dogs and cats you live with. Pick a room to see that reader's menu, then pick a dish to begin. Readings are grounded in papers and classical sources.",
       ja: "炭色の酒幕には、部屋ごとに違う占い師が座っています。命理博士は八文字と大運であなたの物語を、ハミルは自分で引くタロットを、旅人は昨夜の夢を、月下は二人の縁を、ソウン翁は新年の暦を読み解きます。安行首はお金の流れを、麻衣のおばあさんは一緒に暮らす犬や猫の気を読みます。部屋を選ぶとその占い師の献立が、献立を選ぶと占いが始まります。解釈は論文と古典原文に基づいています。",
-      zh: "炭色的酒幕里，每个房间都坐着不同的解读人。命理博士用八字和大运讲述你的故事，哈米尔解读你亲手抽的塔罗，旅人解读昨夜的梦，月下看两人的缘分，卖历书的老翁翻开新年的历书。安行首梳理财运的来去，麻衣婆婆解读你家猫狗的气运。选一个房间就会出现那位解读人的菜单，选好菜单就开始解读。解读以论文和古典原文为依据。",
+      zh: "炭色的酒幕里，每个房间都坐着不同的解读人。命理博士用八字和大运讲述你的故事，哈米尔解读你亲手抽的塔罗，旅人解读昨夜的梦，月下看两人的缘分，书云老翁翻开新年的历书。安行首梳理财运的来去，麻衣婆婆解读你家猫狗的气运。选一个房间就会出现那位解读人的菜单，选好菜单就开始解读。解读以论文和古典原文为依据。",
     },
     url: "https://unsejumak.pages.dev",
     beta: { ko: "Closed beta", en: "Closed beta", ja: "Closed beta", zh: "Closed beta" },
@@ -396,10 +396,10 @@ const list: Project[] = [
     },
     roadmap: [
       { version: "v1.0", state: "done", label: { ko: "명리학 박사의 사주풀이 공개", en: "Saju readings by the scholar", ja: "命理学博士の四柱占いを公開", zh: "命理学博士的四柱解读上线" } },
-      { version: "v1.1", state: "done", label: { ko: "궁합, 토정비결, 신년운세, 길일 달력", en: "Compatibility, almanac, new-year fortune, lucky days", ja: "相性、土亭秘訣、新年運勢、吉日カレンダー", zh: "合婚、土亭秘诀、新年运势、吉日历" } },
+      { version: "v1.1", state: "done", label: { ko: "궁합, 토정비결, 신년운세, 길일 달력", en: "Compatibility, Tojeong almanac, new-year fortune, lucky days", ja: "相性、土亭秘訣、新年運勢、吉日カレンダー", zh: "合婚、土亭秘诀、新年运势、吉日日历" } },
       { version: "v1.2", state: "done", label: { ko: "하밀의 타로와 나그네의 꿈풀이", en: "Hamil's tarot and the wanderer's dreams", ja: "ハミルのタロットと旅人の夢占い", zh: "哈米尔的塔罗与旅人的解梦" } },
       { version: "v2.0", state: "done", label: { ko: "새 디자인: 여섯 방과 차림표", en: "New design: six rooms and their menus", ja: "新デザイン：六つの部屋と献立", zh: "新设计：六个房间与菜单" } },
-      { version: "v2.1", state: "done", label: { ko: "안 행수의 객주와 분야별 사주", en: "Merchant An's room and topic readings", ja: "安行首の客主と分野別四柱", zh: "安行首客栈与分领域四柱" } },
+      { version: "v2.1", state: "done", label: { ko: "안 행수의 객주와 분야별 사주", en: "Master An's Trading Inn and topic readings", ja: "安行首の客主と分野別四柱", zh: "安行首客栈与分领域四柱" } },
       { version: "v2.2", state: "done", label: { ko: "마의 할멈의 반려동물 운세 방", en: "Granny Maui's room for pet fortunes", ja: "麻衣のおばあさんのペット運勢の部屋", zh: "麻衣婆婆的宠物运势房间" } },
       { version: "v3.0", state: "doing", label: { ko: "앱으로 출시", en: "Release as an app", ja: "アプリとしてリリース", zh: "作为应用发布" } },
     ],
@@ -421,9 +421,9 @@ const list: Project[] = [
     },
     oneLine: {
       ko: "같은 나이, 누군가는 이미, 누군가는 아직",
-      en: "Same age: some already had, some not yet",
+      en: "Same age: some had already made it, some hadn't yet",
       ja: "同じ歳、もう成し遂げた人と、まだだった人",
-      zh: "同样的年纪，有人已经做到，有人还没开始",
+      zh: "同样的年纪，有人已经做到，有人还没做到",
     },
     summary: {
       ko: "나이와 관심 분야를 고르면, 같은 나이에 다른 사람들이 무엇을 하고 있었는지 보여 줘요. 그 나이에 이미 해낸 사람과, 그때는 아직 무명이었다가 나중에 꽃핀 사람을 나란히 놓아서 기죽기보다 힘이 나는 비교가 되도록 만들었어요. 위인뿐 아니라 스타, 인플루언서, 밈이 된 장면까지 함께 담아요.",
@@ -446,9 +446,9 @@ const list: Project[] = [
         title: { ko: "나이 하나, 분야 하나", en: "One age, one field", ja: "年齢ひとつ、分野ひとつ", zh: "一个年龄，一个领域" },
         body: {
           ko: "만 나이를 크게 적고 음악, 스포츠, 문학 같은 분야를 고르면 끝이에요. 세부 분야는 쉰 가지가 넘게 나눠 두었어요.",
-          en: "Type your age in big numbers and pick a field like music, sport or literature. Over fifty sub-fields let you narrow it down.",
-          ja: "満年齢を大きく入れて、音楽、スポーツ、文学などの分野を選ぶだけ。細かい分野は五十以上に分けてあります。",
-          zh: "大大地输入周岁年龄，再选音乐、体育、文学等领域就好。细分领域超过五十个。",
+          en: "Enter your age in the big box and pick a field like music, sport or literature. Over fifty sub-fields let you narrow it down.",
+          ja: "満年齢を大きく入力して、音楽、スポーツ、文学などの分野を選ぶだけ。細かい分野は五十以上に分けてあります。",
+          zh: "在大框里输入周岁年龄，再选音乐、体育、文学等领域就好。细分领域超过五十个。",
         },
         shot: phone("/shots/same-age/home.webp", {
           ko: "노란 칸에 큰 숫자로 나이를 넣는 첫 화면",
@@ -470,7 +470,7 @@ const list: Project[] = [
         }),
       },
       {
-        title: { ko: "아직 잠잠했다", en: "Not yet", ja: "まだだった", zh: "还没开始" },
+        title: { ko: "아직 잠잠했다", en: "Not yet", ja: "まだだった", zh: "还默默无闻" },
         body: {
           ko: "같은 나이에 아직 알려지지 않았던 사람들도 나란히 보여 줘요. 서른아홉에 데뷔한 박완서처럼, 늦게 꽃핀 이야기가 비교를 응원으로 바꿔요.",
           en: "Side by side are those still unknown at that age, like novelist Park Wan-suh who debuted at 39. Late bloomers turn the comparison into encouragement.",
@@ -669,9 +669,9 @@ const list: Project[] = [
     },
     summary: {
       ko: "국산차와 수입차를 함께 담아, 한국 기준의 자동차세·취득세, 정기검사 주기, 고속도로 1차로 통행, 리콜 이력을 한 표로 비교해요. 숫자마다 출처와 확인한 날짜가 붙고, 공식 출처로 확인하지 못한 값은 채워 넣지 않고 '미확인'으로 둬요. 아직 개발 중인 시험판이라 자료가 비어 있는 차가 많고, 계약 전에는 꼭 직접 확인해야 하는 참고용이에요.",
-      en: "Pick Korean and imported cars and compare Korean vehicle and acquisition taxes, inspection intervals, highway lane rules and recall history in one table. Figures carry their source and the date they were checked, and anything not confirmed by an official source stays marked \"unverified\" instead of being filled in. It is a preview still in development, with many cars missing data, for reference only. Korean only for now.",
-      ja: "国産車も輸入車も一緒に選び、韓国の自動車税・取得税、定期検査の周期、高速道路の車線ルール、リコール履歴を一つの表で比べます。数字には出典と確認日が付き、公式の出典で確認できない値は埋めずに「未確認」のままにします。まだ開発中の試験版でデータのない車も多く、参考用です。今は韓国語のみです。",
-      zh: "把韩国国产车和进口车放在一起，在一张表里对比韩国的汽车税、购置税、定期检验周期、高速公路车道规定和召回记录。数字附有出处和核实日期，无法用官方来源确认的数值不会填写，而是标为“未确认”。目前仍是开发中的试用版，不少车型还缺少数据，仅供参考。暂时只有韩语。",
+      en: "Pick Korean and imported cars and compare Korean vehicle and acquisition taxes, inspection intervals, highway lane 1 (passing lane) rules and recall history in one table. Figures carry their source and the date they were checked, and anything not confirmed by an official source stays marked \"unverified\" instead of being filled in. It is a preview still in development, with many cars missing data, for reference only. Korean only for now.",
+      ja: "国産車も輸入車も一緒に選び、韓国の自動車税・取得税、定期検査の周期、高速道路の第1車線の通行ルール、リコール履歴を一つの表で比べます。数字には出典と確認日が付き、公式の出典で確認できない値は埋めずに「未確認」のままにします。まだ開発中の試験版でデータのない車も多く、参考用です。今は韓国語のみです。",
+      zh: "把韩国国产车和进口车放在一起，在一张表里对比韩国的汽车税、购置税、定期检验周期、高速公路第一车道通行规定和召回记录。数字附有出处和核实日期，无法用官方来源确认的数值不会填写，而是标为“未确认”。目前仍是开发中的试用版，不少车型还缺少数据，仅供参考。暂时只有韩语。",
     },
     hideVisit: true,
     started: { ko: "2026년 12월", en: "December 2026", ja: "2026年12月", zh: "2026年12月" },
@@ -679,9 +679,9 @@ const list: Project[] = [
     device: "phone",
     screen: phone("/shots/kawise/compare.webp", {
       ko: "카와이즈 비교 화면. 타스만과 쏘렌토의 법적 차종, 고속도로 1차로, 검사 주기, 자동차세, 취득세율이 나란히 놓인 표",
-      en: "Kawise comparison table: legal class, highway lane rule, inspection interval and taxes for two cars side by side",
-      ja: "カワイズの比較画面。2台の法的な車種、高速道路の車線、検査周期、税金が並んだ表",
-      zh: "Kawise 对比页面：两辆车的法定车型、高速车道规定、检验周期和税费并排列出",
+      en: "Kawise comparison table: legal class, highway lane 1 rule, inspection interval, vehicle tax and acquisition tax rate for the Tasman and Sorento side by side",
+      ja: "カワイズの比較画面。タスマンとソレントの法的な車種、高速道路の第1車線、検査周期、自動車税、取得税率が並んだ表",
+      zh: "Kawise 对比页面：Tasman 与 Sorento 的法定车型、高速公路第一车道、检验周期、汽车税和购置税率并排列出",
     }),
     features: [
       {
@@ -741,7 +741,7 @@ const list: Project[] = [
       period: { ko: "2026년 12월부터", en: "since December 2026", ja: "2026年12月から", zh: "自2026年12月起" },
     },
     roadmap: [
-      { version: "v0.1", state: "done", label: { ko: "픽업트럭 법규·세금 비교와 보유 타임라인", en: "Pickup rules, taxes and an ownership timeline", ja: "ピックアップの法規・税金比較と保有タイムライン", zh: "皮卡法规、税费对比与持有时间线" } },
+      { version: "v0.1", state: "done", label: { ko: "픽업트럭 법규·세금 비교와 보유 타임라인", en: "Pickup truck rules and taxes, and an ownership timeline", ja: "ピックアップトラックの法規・税金比較と保有タイムライン", zh: "皮卡法规、税费对比与持有时间线" } },
       { version: "v0.2", state: "done", label: { ko: "수입차까지 넓히고 다섯 탭으로 다시 짓기", en: "Imported cars and a rebuilt five-tab layout", ja: "輸入車まで広げ、五つのタブに作り直し", zh: "扩展到进口车，重建为五个标签页" } },
       { version: "v0.3", state: "done", label: { ko: "시험판 올리기", en: "Preview build online", ja: "試験版を公開", zh: "上线试用版" } },
       { version: "v0.4", state: "doing", label: { ko: "비어 있는 리콜·가격 자료 채우기", en: "Filling in missing recall and price data", ja: "足りないリコール・価格データの補充", zh: "补全缺失的召回与价格数据" } },
@@ -773,7 +773,7 @@ const list: Project[] = [
       ko: "190년 반동탁연합에서 출발하는 전략 게임 세 편이에요. 같은 시대를 도시를 키우는 군주로, 대륙 지도를 칠하는 군주로, 그리고 한 사람의 장수로 세 번 다르게 살아 봐요. 역사 사실만 함께 쓰고 능력치와 규칙, 화면은 게임마다 따로 만들어요.",
       en: "Three strategy games that all begin with the coalition against Dong Zhuo in 190. You live the same era three ways: as a ruler growing cities, as a ruler painting a continental map, and as a single general. Only the historical record is shared; stats, rules and screens are built separately for each game.",
       ja: "190年の反董卓連合から始まる戦略ゲーム三作です。同じ時代を、都市を育てる君主として、大陸の地図を塗る君主として、そして一人の武将として、三通りに生きます。共有するのは史実だけで、能力値もルールも画面もゲームごとに作ります。",
-      zh: "三款都从190年反董卓联盟开始的策略游戏。同一个时代，以三种方式经历：作为经营城池的君主，作为涂满大陆地图的君主，以及作为一名武将。只共用史实，能力值、规则和画面都为每款游戏单独制作。",
+      zh: "三款都是从190年反董卓联盟开始的策略游戏。同一个时代，以三种方式经历：作为经营城池的君主，作为涂满大陆地图的君主，以及作为一名武将。只共用史实，能力值、规则和画面都为每款游戏单独制作。",
     },
     started: { ko: "2026년 11월", en: "November 2026", ja: "2026年11月", zh: "2026年11月" },
     color: { field: "#141a16", ink: "#ece4cc", accent: "#d8be7e", soft: "#22362d" },
@@ -857,7 +857,7 @@ const list: Project[] = [
           ko: "대륙 지도를 칠하며 천하를 움직인다",
           en: "Move the realm by painting the continent",
           ja: "大陸の地図を塗り、天下を動かす",
-          zh: "涂满大陆地图，推动天下",
+          zh: "涂满大陆地图，撼动天下",
         },
         summary: {
           ko: "화면 전체가 지형 지도예요. 약 180개 지역을 세력 색으로 칠하고, 열흘 단위로 모든 세력이 동시에 움직여요. 내정은 태수에게 맡기고, 부대에는 목표점과 도착한 뒤 할 일만 정해 주면 보급선을 따라 알아서 행군해요.",
@@ -1000,12 +1000,12 @@ const list: Project[] = [
     latin: "Diamond",
     status: "dev",
     statusLabel: { ko: "만드는 중", en: "In development", ja: "開発中", zh: "开发中" },
-    kind: { ko: "프로야구 구단 경영 시뮬레이션", en: "Baseball club management sim", ja: "プロ野球球団経営シミュレーション", zh: "职业棒球球团经营模拟" },
+    kind: { ko: "프로야구 구단 경영 시뮬레이션", en: "Pro baseball club management sim", ja: "プロ野球球団経営シミュレーション", zh: "职业棒球球队经营模拟" },
     tagline: {
       ko: "프로야구 구단 경영 게임",
       en: "Run a pro baseball club",
       ja: "プロ野球の球団経営ゲーム",
-      zh: "职业棒球球团经营游戏",
+      zh: "职业棒球球队经营游戏",
     },
     oneLine: {
       ko: "한 타석씩 굴러가는 프로야구 구단 경영",
@@ -1015,7 +1015,7 @@ const list: Project[] = [
     },
     summary: {
       ko: "열 개 구단, 팀당 144경기. 타석마다 삼진·볼넷, 타구질, 수비를 차례로 계산하는 엔진 위에 드래프트, FA, 훈련과 성장, 병역과 국제대회, 퓨처스리그까지 얹었어요. 지금은 감독과 단장의 화면을 새로 그리는 중이에요.",
-      en: "Ten clubs, 144 games each. An engine that resolves every plate appearance step by step, with the draft, free agency, training and growth, military service, international events and the minor league on top. The manager's and GM's screens are being redesigned now.",
+      en: "Ten clubs, 144 games each. An engine that works through strikeouts and walks, contact quality and fielding for every plate appearance, with the draft, free agency, training and growth, military service, international events and the minor league on top. The manager's and GM's screens are being redesigned now.",
       ja: "10球団、各144試合。打席ごとに三振・四球、打球の質、守備を順に計算するエンジンの上に、ドラフト、FA、練習と成長、兵役と国際大会、ファームリーグまで載せました。いまは監督とGMの画面を作り直しています。",
       zh: "十支球队，每队144场。引擎逐个打席依次计算三振与保送、击球质量和守备，在此之上加入了选秀、自由球员、训练与成长、兵役与国际赛事、二军联赛。目前正在重新设计教练与总经理界面。",
     },
@@ -1045,12 +1045,12 @@ const list: Project[] = [
         fragment: "diamond-standings",
       },
       {
-        title: { ko: "구단 운영의 모든 것", en: "Everything a club runs on", ja: "球団運営のすべて", zh: "球团运营的一切" },
+        title: { ko: "구단 운영의 모든 것", en: "Everything a club runs on", ja: "球団運営のすべて", zh: "球队运营的一切" },
         body: {
           ko: "드래프트, FA 협상, 나이에 따른 성장과 노쇠, 상무와 병역특례까지 구단의 1년을 담았어요.",
-          en: "The draft, free-agent talks, ageing curves, military service and exemptions: a club's whole year.",
+          en: "The draft, free-agent talks, ageing curves, Sangmu (the military team) and service exemptions: a club's whole year.",
           ja: "ドラフト、FA交渉、年齢による成長と衰え、尚武と兵役特例まで、球団の1年を詰め込みました。",
-          zh: "选秀、自由球员谈判、随年龄的成长与衰退、尚武队和兵役特例，囊括球团的一整年。",
+          zh: "选秀、自由球员谈判、随年龄的成长与衰退、尚武队和兵役特例，囊括球队的一整年。",
         },
         fragment: "diamond-modules",
       },

@@ -56,7 +56,8 @@ export function ProjectPage({ id, lang }: { id: string; lang: Locale }) {
               </p>
             )}
             <p className="text-[0.9375rem]">
-              {p.kind[lang]}, {p.started[lang]} {ui.detail.started[lang]}
+              {p.kind[lang]},{" "}
+              {lang === "en" ? `${ui.detail.started.en} ${p.started.en}` : `${p.started[lang]} ${ui.detail.started[lang]}`}
             </p>
             {p.beta && (
               <p className="text-[0.9375rem]">

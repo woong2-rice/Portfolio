@@ -9,7 +9,7 @@ export function projectMetadata(id: string, lang: Locale): Metadata {
   const p = getProject(id);
   if (!p) return {};
   const path = `/project/${p.id}`;
-  const title = `${p.name[lang]}${p.name[lang] === p.latin ? "" : ` (${p.latin})`}`;
+  const title = `${p.name[lang]}${p.name[lang].includes(p.latin) ? "" : ` (${p.latin})`}`;
   const description = `${p.oneLine[lang]} — ${p.summary[lang]}`.slice(0, 160);
   const shot = "src" in p.screen ? { url: p.screen.src, width: p.screen.width, height: p.screen.height, alt: p.screen.alt[lang] } : OG_IMAGE;
   return {
