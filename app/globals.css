@@ -181,3 +181,82 @@ a {
     opacity: 0;
   }
 }
+
+/* ── 취업용 페이지(/career): 청록 잉크 하나 ── */
+:root {
+  --career-field: #06525c;
+  --career-field-ink: #ffffff;
+  --career-accent: #06525c;
+}
+:root[data-theme="dark"] {
+  --career-field: #0c1c1f;
+  --career-field-ink: #dcefec;
+  --career-accent: #8fcac3;
+}
+
+/* 인쇄용 1장: 화면에서는 숨기고, /career를 인쇄할 때는 이것만 나옵니다 */
+.resume-sheet {
+  display: none;
+}
+@page {
+  size: A4;
+  margin: 15mm 16mm;
+}
+@media print {
+  html:has(.resume-sheet),
+  body:has(.resume-sheet) {
+    background: #ffffff;
+    color: #1d1d1f;
+  }
+  body:has(.resume-sheet) > :not(main),
+  main:has(.resume-sheet) > :not(.resume-sheet) {
+    display: none !important;
+  }
+  .resume-sheet {
+    display: block;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+  .rs-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .rs-name {
+    font-size: 26pt;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: #06525c;
+  }
+  .rs-name span {
+    font-size: 11pt;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #1d1d1f;
+  }
+  .rs-contact {
+    text-align: right;
+  }
+  .rs-lead {
+    margin-top: 5mm;
+    font-size: 11pt;
+  }
+  .resume-sheet h2 {
+    margin: 6mm 0 2.5mm;
+    font-size: 13pt;
+    font-weight: 700;
+    color: #06525c;
+    break-after: avoid;
+  }
+  .rs-row {
+    display: grid;
+    grid-template-columns: 42mm 1fr;
+    gap: 5mm;
+    margin-bottom: 2.2mm;
+    break-inside: avoid;
+  }
+  .rs-line {
+    display: block;
+  }
+}

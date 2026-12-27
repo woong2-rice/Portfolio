@@ -13,6 +13,11 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           <Link href={`${base}/#projects`} className="font-medium">
             {ui.nav.projects[lang]}
           </Link>
+          {lang === "ko" && (
+            <Link href="/career" className="font-medium">
+              {ui.nav.career.ko}
+            </Link>
+          )}
           <Link href={`${base}/feedback`} className="font-medium">
             {ui.nav.feedback[lang]}
           </Link>

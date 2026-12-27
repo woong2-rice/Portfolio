@@ -67,6 +67,7 @@ export const ui = {
   nav: {
     projects: { ko: "Projects", en: "Projects", ja: "Projects", zh: "Projects" },
     about: { ko: "About", en: "About", ja: "About", zh: "About" },
+    career: { ko: "Career", en: "Career", ja: "Career", zh: "Career" },
     contact: { ko: "Contact", en: "Contact", ja: "Contact", zh: "Contact" },
     feedback: { ko: "Feedback", en: "Feedback", ja: "Feedback", zh: "Feedback" },
     testers: { ko: "Beta testers", en: "Beta testers", ja: "Beta testers", zh: "Beta testers" },
