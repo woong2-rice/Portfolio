@@ -18,10 +18,14 @@ export function prefix(lang: Locale) {
   return lang === "ko" ? "" : `/${lang}`;
 }
 
+/** 아직 한국어만 있는 페이지. 다른 언어로 바꾸면 그 언어의 홈으로 보냅니다. */
+const koreanOnly = ["career"];
+
 /** 경로를 다른 언어 경로로 바꿉니다: "/en/project/x" → ("ja") "/ja/project/x" */
 export function switchPath(pathname: string, to: Locale) {
   const parts = pathname.split("/").filter(Boolean);
   if (parts[0] && isLocale(parts[0])) parts.shift();
+  if (to !== "ko" && parts[0] && koreanOnly.includes(parts[0])) return prefix(to);
   const rest = parts.length ? `/${parts.join("/")}` : "";
   return `${prefix(to)}${rest}` || "/";
 }
