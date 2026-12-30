@@ -217,10 +217,6 @@ a {
 .rs-zh {
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", var(--font-sans);
 }
-:is(.career-ja, .career-zh) :is(h1, [aria-hidden]),
-:is(.rs-ja, .rs-zh) .rs-name {
-  font-family: var(--font-sans);
-}
 
 /* 인쇄용 1장: 화면에서는 숨기고, /career를 인쇄할 때는 이것만 나옵니다 */
 .resume-sheet {
@@ -258,6 +254,7 @@ a {
     color: #06525c;
   }
   .rs-name span {
+    white-space: nowrap;
     font-size: 11pt;
     font-weight: 400;
     letter-spacing: 0;
@@ -299,9 +296,7 @@ a {
     display: block;
   }
   /* 로마자 이름은 길고, 영어 글은 줄이 더 많아요 */
-  .rs-en .rs-name,
-  .rs-ja .rs-name,
-  .rs-zh .rs-name {
+  .rs-en .rs-name {
     font-size: 32pt;
     letter-spacing: -0.04em;
   }

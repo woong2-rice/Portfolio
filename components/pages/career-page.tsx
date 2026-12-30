@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Mail } from "lucide-react";
-import type { CareerExperience } from "@/data/career";
 import { careers, careerUi } from "@/data/career-i18n";
 import { getProject } from "@/data/projects";
 import { site } from "@/data/site";
@@ -9,71 +8,18 @@ import { prefix, type Locale } from "@/lib/i18n";
 import { SiteFooter } from "@/components/site-footer";
 import { IphoneFrame } from "@/components/device/iphone-frame";
 import { buttonVariants } from "@/components/ui/button";
-import { Plate } from "@/components/career/plate";
 import { PrintButton } from "@/components/career/print-button";
 import { ResumeSheet } from "@/components/career/resume-sheet";
 
 const delay = (d: number) => ({ ["--d" as string]: d });
-const wide = "mx-auto max-w-[80rem]";
-const section = "frame py-[clamp(5rem,10vw,10rem)]";
-const title = "text-[clamp(1.625rem,1.1rem+2vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.035em] text-balance";
-const split = "mx-auto grid max-w-[80rem] gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-[6%]";
+const wide = "mx-auto max-w-[66rem]";
+const section = "frame py-[clamp(4rem,7vw,6.5rem)]";
+const head = "text-[clamp(1.625rem,1.35rem+1vw,2.25rem)] font-bold leading-[1.2] tracking-[-0.03em] text-balance";
+const title = "text-[clamp(1.1875rem,1.1rem+0.4vw,1.4375rem)] font-bold leading-[1.35] tracking-[-0.02em] text-balance";
+const split = "mx-auto grid max-w-[66rem] gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-[6%]";
 
-// 표지의 이름: 글자 수가 달라 언어마다 크기를 따로 정해요. 로마자 이름은 폰에서 두 줄.
-const nameSize: Record<Locale, string> = {
-  ko: "text-[clamp(6rem,33vw,11rem)] md:text-[clamp(11rem,22vw,21rem)]",
-  en: "text-[clamp(4rem,23vw,8rem)] md:text-[clamp(7rem,15vw,14rem)]",
-  ja: "text-[clamp(3rem,17vw,8rem)] md:text-[clamp(7.5rem,16vw,14rem)]",
-  zh: "text-[clamp(4rem,23vw,8rem)] md:text-[clamp(7rem,15vw,14rem)]",
-};
 const onPaper = { ["--btn-bg" as string]: "var(--career-accent)", ["--btn-ink" as string]: "var(--bg)" };
 const onField = { ["--btn-bg" as string]: "var(--career-field-ink)", ["--btn-ink" as string]: "var(--career-field)" };
-
-// 경험 하나 = 도록의 한 쪽. 도판이 있으면 모양에 따라 글 자리가 달라지고, 짧은 경험은 글만 넉넉히 놓아요.
-function CataloguePage({ e, lang }: { e: CareerExperience; lang: Locale }) {
-  const { plate } = e;
-  const head = (
-    <>
-      <h4 className={title}>{e.org}</h4>
-      <p className="mt-3 text-muted">
-        {e.role}
-        {careerUi.comma[lang]}
-        {e.period}
-      </p>
-    </>
-  );
-  const body = <p className="max-w-[46ch] text-[clamp(1.0625rem,1rem+0.4vw,1.3125rem)] leading-[1.65]">{e.body}</p>;
-
-  if (!plate || plate.shape === "wide") {
-    return (
-      <article>
-        {plate && (
-          <div data-r className="mb-[clamp(1.5rem,3vw,2.75rem)]">
-            <Plate {...plate} />
-          </div>
-        )}
-        <div className="grid gap-5 md:grid-cols-2 md:gap-[6%]">
-          <div data-r>{head}</div>
-          <div data-r style={delay(1)}>
-            {body}
-          </div>
-        </div>
-      </article>
-    );
-  }
-  const tall = plate.shape === "tall";
-  return (
-    <article className={`grid gap-7 md:items-end md:gap-[6%] ${tall ? "md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" : "md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]"}`}>
-      <div data-r className={tall ? undefined : "md:order-2"}>
-        <Plate {...plate} />
-      </div>
-      <div data-r style={delay(1)}>
-        {head}
-        <div className="mt-6">{body}</div>
-      </div>
-    </article>
-  );
-}
 
 // 취업용 페이지: 작품보다 사람과 경험이 먼저. 채용 담당자가 이 화면 하나만 열어도 되게 만들어요.
 export function CareerPage({ lang }: { lang: Locale }) {
@@ -82,15 +28,16 @@ export function CareerPage({ lang }: { lang: Locale }) {
   return (
     <>
       <div className={`career-${lang}`}>
-      {/* 도록의 표지: 큰 이름, 그 아래 누구이고 어디로 연락하는지 */}
+      {/* 표지: 이름, 그 아래 누구이고 어디로 연락하는지 */}
       <section aria-labelledby="career-title" className="frame pb-[clamp(4rem,8vw,8rem)] pt-[clamp(2rem,3vw,3rem)]">
         <div className={wide}>
-          <h1 id="career-title" className={`-ml-[0.04em] font-bold leading-[0.95] tracking-[-0.06em] text-[var(--career-accent)] ${nameSize[lang]}`}>
+          <h1 id="career-title" className="text-[clamp(2.75rem,2rem+3.2vw,4.75rem)] font-bold leading-[1.05] tracking-[-0.045em]">
             {career.name}
           </h1>
-          <div className="mt-[clamp(2rem,3vw,3rem)] grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-[6%]">
+          {lang !== "ko" && <p className="mt-2 text-muted">{career.nameSub}</p>}
+          <div className="mt-[clamp(1.25rem,2vw,1.75rem)] grid gap-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-[6%]">
             <div>
-              <p className="lead max-w-[32ch] font-semibold">{career.lead}</p>
+              <p className="max-w-[38ch] text-[clamp(1.125rem,1.05rem+0.4vw,1.375rem)] font-semibold leading-[1.5]">{career.lead}</p>
               <p className="mt-4 max-w-[42ch]">{career.seeking}</p>
             </div>
             <div className="md:justify-self-end">
@@ -103,44 +50,54 @@ export function CareerPage({ lang }: { lang: Locale }) {
               <p className="mt-5">{career.email}</p>
             </div>
           </div>
-          <ul className="mt-[clamp(3.5rem,5vw,5rem)] grid gap-10 md:grid-cols-3 md:gap-[5%]">
+          <ul className="mt-[clamp(3rem,4.5vw,4.5rem)] grid gap-8 md:grid-cols-3 md:gap-[5%]">
             {career.strengths.map((s) => (
               <li key={s.title}>
-                <h2 className="text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-bold leading-snug tracking-[-0.03em]">{s.title}</h2>
-                <p className="mt-3 max-w-[36ch]">{s.body}</p>
+                <h2 className="text-[1.1875rem] font-bold leading-snug tracking-[-0.02em]">{s.title}</h2>
+                <p className="mt-2 max-w-[36ch]">{s.body}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* 경험: 최근 것부터. 하나하나가 도록의 한 쪽 */}
+      {/* 경험: 최근 것부터. 왼쪽은 연도, 오른쪽은 한 일 */}
       <section aria-labelledby="career-experience" className={`${section} pt-0`}>
         <div className={wide}>
-          <h2 id="career-experience" data-r className="head">
+          <h2 id="career-experience" data-r className={head}>
             {careerUi.experience[lang]}
           </h2>
-          {career.experience.map((g) => (
-            <div key={g.year} className="mt-[clamp(3rem,6vw,6rem)] [&+&]:mt-[clamp(6rem,12vw,12rem)]">
-              <h3 data-r className="tabular text-[clamp(2.5rem,1.6rem+3.6vw,5rem)] font-bold leading-none tracking-[-0.045em] text-[var(--career-accent)]">
-                {g.year}
-              </h3>
-              <ul className={`mt-[clamp(1.75rem,3vw,3rem)] grid ${g.items.some((e) => e.plate) ? "gap-[clamp(4rem,8vw,8rem)]" : "gap-[clamp(2.75rem,4.5vw,4.5rem)]"}`}>
-                {g.items.map((e) => (
-                  <li key={e.org}>
-                    <CataloguePage e={e} lang={lang} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="mt-[clamp(2.5rem,4vw,3.5rem)] grid gap-[clamp(3rem,5vw,4.5rem)]">
+            {career.experience.map((g) => (
+              <div key={g.year} className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,10fr)] md:gap-[4%]">
+                <h3 data-r className="tabular self-start text-[1.5rem] font-bold leading-[1.2] tracking-[-0.03em] text-[var(--career-accent)] md:sticky md:top-8">
+                  {g.year}
+                </h3>
+                <ul className="grid gap-[clamp(2rem,3vw,2.75rem)]">
+                  {g.items.map((e) => (
+                    <li key={e.org} data-r className="grid gap-3 md:grid-cols-2 md:gap-[6%]">
+                      <div>
+                        <h4 className={title}>{e.org}</h4>
+                        <p className="mt-1 text-muted">
+                          {e.role}
+                          {careerUi.comma[lang]}
+                          {e.period}
+                        </p>
+                      </div>
+                      <p className="max-w-[46ch]">{e.body}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* 대표 경험 세 가지: 눌러서 자세히 */}
       <section aria-labelledby="career-cases" className={`${section} bg-surface`}>
-        <div className="mx-auto max-w-[80rem]">
-          <h2 id="career-cases" data-r className="head">
+        <div className="mx-auto max-w-[66rem]">
+          <h2 id="career-cases" data-r className={head}>
             {careerUi.cases[lang]}
           </h2>
           <div className="mt-12 grid gap-3">
@@ -170,7 +127,7 @@ export function CareerPage({ lang }: { lang: Locale }) {
       {/* 일하는 방식: 역량마다 실제 사례 하나 */}
       <section aria-labelledby="career-ways" className={section}>
         <div className={split}>
-          <h2 id="career-ways" data-r className="head">
+          <h2 id="career-ways" data-r className={head}>
             {careerUi.ways[lang]}
           </h2>
           <ul className="grid gap-12">
@@ -186,8 +143,8 @@ export function CareerPage({ lang }: { lang: Locale }) {
 
       {/* 직접 해 본 프로젝트: 문제, 판단, 결과 */}
       <section aria-labelledby="career-projects" className={`${section} bg-surface`}>
-        <div className="mx-auto max-w-[80rem]">
-          <h2 id="career-projects" data-r className="head">
+        <div className="mx-auto max-w-[66rem]">
+          <h2 id="career-projects" data-r className={head}>
             {careerUi.projects[lang]}
           </h2>
           <div className="mt-14 grid gap-20">
@@ -241,7 +198,7 @@ export function CareerPage({ lang }: { lang: Locale }) {
       {/* 학력, 논문, 자격, 병역 */}
       <section aria-labelledby="career-background" className={section}>
         <div className={split}>
-          <h2 id="career-background" data-r className="head">
+          <h2 id="career-background" data-r className={head}>
             {careerUi.background[lang]}
           </h2>
           <dl className="grid gap-9">
@@ -263,12 +220,12 @@ export function CareerPage({ lang }: { lang: Locale }) {
 
       {/* 연락 */}
       <section aria-labelledby="career-contact" className="frame bg-[var(--career-field)] py-[clamp(4.5rem,8vw,7rem)] text-[var(--career-field-ink)]">
-        <div className="mx-auto grid max-w-[80rem] gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-[8%]">
-          <h2 id="career-contact" data-r className="head">
+        <div className="mx-auto grid max-w-[66rem] gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-[8%]">
+          <h2 id="career-contact" data-r className={head}>
             {careerUi.closing[lang]}
           </h2>
           <div>
-            <p data-r style={delay(1)} className="text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] font-bold tracking-[-0.02em]">
+            <p data-r style={delay(1)} className="text-[clamp(1.1875rem,1.1rem+0.5vw,1.5rem)] font-bold tracking-[-0.02em]">
               <a href={`mailto:${career.email}`} className="underline underline-offset-[0.25em]">
                 {career.email}
               </a>
