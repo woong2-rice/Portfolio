@@ -530,7 +530,7 @@ export const careerUi = {
   ways: { ko: "일하는 방식", en: "How I work", ja: "仕事の進め方", zh: "做事方式" },
   projects: { ko: "직접 해 본 프로젝트", en: "My own projects", ja: "自分で手がけたプロジェクト", zh: "亲自做过的项目" },
   background: { ko: "학력과 자격", en: "Education and certificates", ja: "学歴と資格", zh: "学历与资格" },
-  closing: { ko: "함께 일할 이야기를 기다려요", en: "I'd love to hear about working together", ja: "一緒に働くお話をお待ちしています", zh: "期待与您聊聊合作" },
+  closing: { ko: "함께 일할 이야기를 기다립니다", en: "I'd love to hear about working together", ja: "一緒に働くお話をお待ちしています", zh: "期待与您聊聊合作" },
   open: { ko: "{name} 열어 보기", en: "Open {name}", ja: "{name}を開く", zh: "打开{name}" },
   newTab: { ko: "(새 창)", en: "(opens in a new tab)", ja: "(新しいタブ)", zh: "（新标签页）" },
   story: { ko: "만든 이야기 보기", en: "Read how it was made", ja: "制作の話を見る", zh: "查看制作故事" },
