@@ -662,16 +662,16 @@ const list: Project[] = [
       zh: "我是哪一种棒球迷？",
     },
     oneLine: {
-      ko: "질문에 답하면 부적, 사원증, 카세트테이프로 받는 내 팬심",
-      en: "Answer a few questions and get your fandom back as a charm, an ID badge or a cassette",
-      ja: "質問に答えると、お守りや社員証、カセットテープになって返ってくるファン心",
-      zh: "回答几个问题，把你的球迷之心变成符咒、工作证或磁带",
+      ko: "마킹한 선수와 아끼는 굿즈로, 내가 야구를 좋아하는 모양에 이름을 붙여요",
+      en: "The player on your jersey and the goods you treasure give a name to the way you love baseball",
+      ja: "ユニフォームに入れた選手と大切なグッズから、野球の好きになり方に名前をつけます",
+      zh: "用球衣上印的球员和珍爱的周边，为你喜欢棒球的样子取个名字",
     },
     summary: {
-      ko: "야구를 어떤 식으로 좋아하는지 풀어 주는 테스트 13개를 모았어요. 얼마나 열성 팬인지 점수를 매기지 않고, 테스트마다 말을 거는 사람과 결과로 받는 물건이 달라요. 실제 구단과 선수의 이름이나 로고는 쓰지 않고, 고른 답은 어디에도 보내지 않아요. 과학적인 검사가 아니라 놀이이고, 아직 공개 전이에요.",
-      en: "Thirteen quizzes that explore the way you love baseball. Nothing scores how devoted you are; each quiz has its own host and hands you a different object as the result. It uses no real club or player names or logos, and your answers are never sent anywhere. It is play, not a scientific test, and it is not public yet. Korean only for now.",
-      ja: "野球の好きになり方を読み解くテストを13個集めました。熱心さに点数はつけず、テストごとに話しかけてくる人も、結果としてもらえる物も違います。実在の球団や選手の名前・ロゴは使わず、選んだ答えはどこにも送りません。科学的な検査ではなく遊びで、まだ公開前です。今は韓国語のみです。",
-      zh: "收集了13个测试，解读你喜欢棒球的方式。不给热情程度打分，每个测试都有不同的主持人，结果也是不同的物件。不使用真实球队和球员的名字或标志，你的答案不会发送到任何地方。这是游戏而非科学测验，目前尚未公开，暂时只有韩语。",
+      ko: "응원하는 팀은 같아도 야구를 좋아하는 모양은 사람마다 달라요. 물건과 장면을 하나씩 고르다 보면 내가 어떤 식으로 야구를 좋아하는지 드러나고, 그 마음이 부적이나 전광판, 카세트테이프가 되어 나와요. 높고 낮은 점수는 매기지 않아요. 과학적인 검사가 아니라 팬 연구에서 힌트를 얻은 놀이이고, 아직 공개 전이에요.",
+      en: "Fans of the same team still love baseball in different shapes. As you pick objects and scenes one by one, your own way of loving it comes into view and turns into a charm, a scoreboard or a cassette. Nobody gets a high or low score. It is play inspired by fan research, not a scientific test, and it is not public yet. Korean only for now.",
+      ja: "応援するチームは同じでも、野球の好きになり方は人それぞれです。物や場面を一つずつ選んでいくと、自分がどんなふうに野球を好きなのかが見えてきて、その気持ちがお守りやスコアボード、カセットテープになって出てきます。点数の高い低いはつけません。科学的な検査ではなくファン研究からヒントを得た遊びで、まだ公開前です。今は韓国語のみです。",
+      zh: "即使支持同一支球队，每个人喜欢棒球的样子也不同。一件件挑选物品和场景，你喜欢棒球的方式就会浮现出来，变成符咒、记分牌或磁带。这里不打高分低分。它不是科学测验，而是从球迷研究中得到灵感的游戏，目前尚未公开，暂时只有韩语。",
     },
     started: { ko: "2026년 12월", en: "December 2026", ja: "2026年12月", zh: "2026年12月" },
     color: { field: "#fbeedb", ink: "#20213a", accent: "#b8402a", soft: "#f6dfc2" },
@@ -731,10 +731,10 @@ const list: Project[] = [
       {
         title: { ko: "공유할 맛 나는 결과", en: "Results worth sharing", ja: "共有したくなる結果", zh: "让人想分享的结果" },
         body: {
-          ko: "이름이 다른 결과가 테스트마다 20가지 이상이에요. 이미지로 저장하거나 링크로 보낼 수 있어요.",
-          en: "Every quiz has at least 20 differently named results. Save yours as an image or send it as a link.",
-          ja: "名前の違う結果がテストごとに20種類以上あります。画像で保存したり、リンクで送ったりできます。",
-          zh: "每个测试都有20种以上不同名称的结果，可以存成图片，也可以用链接发送。",
+          ko: "테스트마다 이름과 그림이 다른 결과가 기다려요. 이미지로 저장하거나 링크로 보낼 수 있어요.",
+          en: "Every quiz has its own set of named, illustrated results. Save yours as an image or send it as a link.",
+          ja: "テストごとに名前も絵も違う結果が待っています。画像で保存したり、リンクで送ったりできます。",
+          zh: "每个测试都有名称和图案各异的结果，可以存成图片，也可以用链接发送。",
         },
         shot: phone("/shots/fan-lab/job.webp", {
           ko: "구단에 취직한다면 결과. '공 던져 주는 배팅볼 투수'라고 적힌 가상 야구단 사원증",
@@ -756,7 +756,7 @@ const list: Project[] = [
     },
     roadmap: [
       { version: "v0.1", state: "done", label: { ko: "마킹 연구실과 첫 테스트들", en: "The jersey lab and the first quizzes", ja: "マーキング研究室と最初のテスト", zh: "球衣研究室与首批测试" } },
-      { version: "v0.2", state: "done", label: { ko: "테스트 13개, 만지며 노는 결과 화면", en: "Thirteen quizzes with hands-on results", ja: "テスト13個と、触って遊ぶ結果画面", zh: "13个测试与可互动的结果页" } },
+      { version: "v0.2", state: "done", label: { ko: "테스트 늘리기, 만지며 노는 결과 화면", en: "More quizzes and hands-on results", ja: "テストの追加と、触って遊ぶ結果画面", zh: "更多测试与可互动的结果页" } },
       { version: "v0.3", state: "doing", label: { ko: "결과 카드에 새 그림 넣기", en: "New artwork for the result cards", ja: "結果カードに新しい絵を入れる", zh: "为结果卡片换上新插画" } },
       { version: "v1.0", state: "next", label: { ko: "이름과 권리 확인 뒤 공개", en: "Release after name and rights checks", ja: "名前と権利を確認してから公開", zh: "确认名称与权利后公开" } },
     ],
@@ -777,16 +777,16 @@ const list: Project[] = [
       zh: "重复的照片只留一张",
     },
     oneLine: {
-      ko: "폴더 하나를 고르면 겹친 사진과 영상을 묶고, 남길 한 장을 권한다",
-      en: "Pick a folder; it groups duplicate photos and videos and suggests the one to keep",
-      ja: "フォルダを一つ選ぶと、重なった写真と動画をまとめ、残す一枚をすすめる",
-      zh: "选一个文件夹，它会归拢重复的照片和视频，并推荐该留下的那一张",
+      ko: "겹겹이 쌓인 사진 사이에서, 정말 남길 한 장을 골라 주는 도구",
+      en: "A tool that finds the one photo worth keeping in a pile of copies",
+      ja: "重なり積もった写真の中から、本当に残す一枚を選んでくれる道具",
+      zh: "从层层堆叠的照片里，帮你挑出真正该留下的那一张",
     },
     summary: {
-      ko: "메신저로 받고 여러 번 옮기다 쌓인 사진과 영상을 정리하는 도구예요. 똑같은 것, 거의 같은 것, 비슷한 것으로 나눠 묶고 남길 파일을 까닭과 함께 권해요. 파일은 PC 밖으로 나가지 않고, 정리한 것은 지우지 않고 보관 폴더로 옮겨 되돌릴 수 있어요. 크롬과 엣지에서 쓰는 PC판을 먼저 만들고 있고, 아직 공개 전이에요.",
-      en: "A tool for the photos and videos that pile up from chat apps and repeated copying. It sorts them into identical, nearly identical and similar groups, and says why it suggests keeping a file. Files never leave your PC, and cleaned-up files go to a holding folder instead of being deleted, so you can undo it. The PC version for Chrome and Edge comes first, and it is not public yet. Korean only for now.",
-      ja: "メッセンジャーで受け取ったり何度も移したりして溜まった写真と動画を整理する道具です。同じもの、ほぼ同じもの、似たものに分けてまとめ、残すファイルを理由と一緒にすすめます。ファイルはPCの外に出ず、整理したものは削除せず保管フォルダに移すので元に戻せます。ChromeとEdgeで使うPC版を先に作っていて、まだ公開前です。今は韓国語のみです。",
-      zh: "用来整理因聊天软件接收和反复拷贝而堆积的照片与视频。它分成完全相同、几乎相同和相似三类，并说明推荐保留某个文件的理由。文件不会离开你的电脑，整理掉的文件不会删除，而是移到保管文件夹，可以还原。目前先做在Chrome和Edge中使用的电脑版，尚未公开，暂时只有韩语。",
+      ko: "사진 폴더를 열면 메신저를 돌고 돌아 남은 사본이 몇 장씩 겹쳐 있어요. PC 폴더를 한 번 훑어 똑같거나 비슷한 사진과 영상을 묶고, 묶음마다 남길 한 장을 까닭과 함께 권해요. 정리한 파일은 바로 지우지 않고 보관 폴더로 옮겨 두니 제자리로 되돌릴 수 있고, 사진은 PC 밖으로 나가지 않아요. 크롬과 엣지에서 쓰는 PC판을 만들고 있어요. 이름은 가제이고 아직 공개 전이에요.",
+      en: "Open a photo folder and you find copies that have been round and round the chat apps. This tool scans a PC folder, groups identical or similar photos and videos, and suggests one to keep in each group, with the reason. Tidied files are not deleted but moved to a holding folder, so you can put them back, and your photos never leave the PC. The PC version for Chrome and Edge is in the works. The name is provisional and it is not public yet. Korean only for now.",
+      ja: "写真フォルダを開くと、メッセンジャーを巡り巡って残ったコピーが何枚も重なっています。PCのフォルダをひと通り見て、同じものや似た写真・動画をまとめ、グループごとに残す一枚を理由と一緒にすすめます。整理したファイルはすぐに消さず保管フォルダに移すので元に戻せて、写真はPCの外に出ません。ChromeとEdgeで使うPC版を作っています。名前は仮のもので、まだ公開前です。今は韓国語のみです。",
+      zh: "打开照片文件夹，总有几张在聊天软件里转来转去留下的副本叠在一起。它会扫描电脑文件夹，把相同或相似的照片和视频归在一起，并为每组推荐该留下的一张，附上理由。整理后的文件不会马上删除，而是移到保管文件夹，可以放回原处；照片不会离开电脑。目前正在制作用于Chrome和Edge的电脑版。名称为暂定，尚未公开，暂时只有韩语。",
     },
     started: { ko: "2026년 12월", en: "December 2026", ja: "2026年12月", zh: "2026年12月" },
     color: { field: "#e4f0e8", ink: "#16241c", accent: "#18673f", soft: "#d0e4d7" },
@@ -845,7 +845,7 @@ const list: Project[] = [
       },
     ],
     devNote: {
-      tools: "TypeScript, Vite, Expo, Claude Code",
+      tools: "TypeScript, Vite, Claude Code",
       idea: {
         ko: "사진을 인터넷에 올리지 않고, 가장 좋은 한 장만 남기고 한 번에 정리하기",
         en: "Keep the best one and clear the rest in one go, without uploading a single photo",
@@ -857,8 +857,8 @@ const list: Project[] = [
     roadmap: [
       { version: "v0.1", state: "done", label: { ko: "똑같은 파일 찾기, 정리와 되돌리기", en: "Find identical files, clean up, undo", ja: "同じファイル探し、整理と元に戻す", zh: "查找相同文件、整理与还原" } },
       { version: "v0.2", state: "done", label: { ko: "비슷한 사진, 일부가 같은 영상, HEIC 사진", en: "Similar photos, partly matching videos, HEIC", ja: "似た写真、一部が同じ動画、HEIC写真", zh: "相似照片、部分相同的视频、HEIC照片" } },
-      { version: "v0.3", state: "doing", label: { ko: "안드로이드 시험 앱", en: "Android test app", ja: "Androidの試験アプリ", zh: "安卓测试应用" } },
-      { version: "v1.0", state: "next", label: { ko: "사진 1만 장으로 속도 시험", en: "Speed test with 10,000 photos", ja: "写真1万枚で速度テスト", zh: "用一万张照片测试速度" } },
+      { version: "v0.3", state: "doing", label: { ko: "실제 사진 폴더로 시험하기", en: "Trying it on real photo folders", ja: "実際の写真フォルダで試す", zh: "用真实照片文件夹测试" } },
+      { version: "v1.0", state: "next", label: { ko: "이름을 정하고 PC판 공개", en: "Settle the name and release the PC version", ja: "名前を決めてPC版を公開", zh: "确定名称并公开电脑版" } },
     ],
   },
 
@@ -964,38 +964,38 @@ const list: Project[] = [
     ],
   },
 
-  // ───────────────────────── 같은 일 다른 말 (폴더 이름: 그라운드 뉴스) ─────────────────────────
-  // 화면 그림의 제목과 언론사는 모두 지어낸 예시입니다. 실제 기사로 바꾸지 마세요.
+  // ───────────────────────── 프리즘 (폴더 이름: 그라운드 뉴스) ─────────────────────────
+  // 화면 그림의 제목과 언론사는 모두 지어낸 예시입니다. 실제 기사로 바꾸지 마세요. 뉴스서비스 등록을 확인하기 전에는 주소를 달지 않습니다.
   {
-    id: "same-story",
-    name: { ko: "같은 일 다른 말", en: "Same Story, Other Words", ja: "同じ出来事、違う言葉", zh: "同一件事，不同说法" },
-    latin: "Same Story, Other Words",
+    id: "prism",
+    name: { ko: "프리즘", en: "Prism", ja: "プリズム", zh: "Prism" },
+    latin: "Prism",
     status: "dev",
-    statusLabel: { ko: "개발 중", en: "In development", ja: "開発中", zh: "开发中" },
+    statusLabel: { ko: "준비 중", en: "In preparation", ja: "準備中", zh: "筹备中" },
     kind: { ko: "뉴스 비교 서비스", en: "News comparison service", ja: "ニュース比較サービス", zh: "新闻对比服务" },
     tagline: {
-      ko: "한 소식, 여러 시선",
-      en: "One story, many views",
-      ja: "ひとつの知らせ、いくつもの視点",
-      zh: "一则消息，多种视角",
+      ko: "같은 일 다른 말",
+      en: "Same story, other words",
+      ja: "同じ出来事、違う言葉",
+      zh: "同一件事，不同说法",
     },
     oneLine: {
-      ko: "같은 일을 국내외 언론이 어떻게 전했는지 나란히 본다",
-      en: "See side by side how Korean and foreign outlets reported the same event",
-      ja: "同じ出来事を国内外のメディアがどう伝えたかを並べて見る",
-      zh: "并排查看韩国国内外媒体如何报道同一件事",
+      ko: "같은 일을 두고도 언론마다 앞세우는 말이 달라요. 그 말들을 나란히 놓고 봐요",
+      en: "Every outlet leads with different words for the same event. See those words side by side",
+      ja: "同じ出来事でも、メディアごとに前に出す言葉は違います。その言葉を並べて見ます",
+      zh: "同一件事，每家媒体突出的说法都不同。把这些说法并排来看",
     },
     summary: {
-      ko: "추천 알고리즘 때문에 비슷한 기사만 보게 되는 것이 아쉬워 만들고 있어요. 국내외 기사 제목을 자동으로 모아 같은 일끼리 묶고, 하루 10건까지만 누구에게나 똑같이 보여 줘요. 요약을 지어내지 않고 원래 제목과 링크만 실어요. 기계가 묶기 때문에 틀릴 수 있고, 아직 공개 전이에요. 여기 있는 화면의 제목과 언론사는 지어낸 예시예요.",
-      en: "I'm making this because recommendation feeds keep showing us the same kind of article. It gathers headlines from Korea and abroad, groups those about the same event, and shows everyone the same list of up to ten a day. It never writes summaries; it carries only original headlines and links. Grouping is automatic and can be wrong, and it is not public yet. The headlines and outlets in these screens are made-up examples. Korean only for now.",
-      ja: "おすすめのアルゴリズムのせいで似た記事ばかり見てしまうのが惜しくて作っています。国内外の記事の見出しを自動で集めて同じ出来事ごとにまとめ、一日10件までを誰にでも同じように見せます。要約は作らず、元の見出しとリンクだけを載せます。機械がまとめるので間違うこともあり、まだ公開前です。ここにある画面の見出しとメディアは架空の例です。今は韓国語のみです。",
-      zh: "推荐算法总让人只看到相似的报道，所以我在做这个。它自动收集韩国国内外的新闻标题，把同一件事归在一起，每天最多10条，对所有人显示相同内容。不编写摘要，只放原标题和链接。归类由机器完成，可能出错，目前尚未公开。这里画面中的标题和媒体都是虚构示例。暂时只有韩语。",
+      ko: "빛이 프리즘을 지나면 여러 색으로 나뉘듯, 같은 소식도 언론마다 다른 빛깔로 전해져요. 국내외 언론의 기사 제목을 모아 같은 사건끼리 나란히 놓고, 누가 들어와도 같은 소식을 보여 줘요. 본문 대신 원래 제목과 원문으로 가는 길만 걸고, 담지 못한 언론이 있으면 그 사실도 적어 둬요. 기계가 묶어서 틀릴 때도 있어요. 공개를 준비하는 중이고, 여기 있는 화면의 제목과 언론사는 지어낸 예시예요.",
+      en: "Just as light splits into colours through a prism, the same news takes on a different shade in each outlet. Prism gathers headlines from Korea and abroad, lines up those about the same event, and shows everyone the same stories. It carries only original headlines and links, not article text, and says so when an outlet is missing. Grouping is automatic and can be wrong. It is still being prepared for release, and the headlines and outlets in these screens are made up. Korean only for now.",
+      ja: "光がプリズムを通ると色に分かれるように、同じ知らせもメディアごとに違う色で伝わります。国内外の記事の見出しを集めて同じ出来事ごとに並べ、誰が開いても同じ知らせを見せます。本文は載せず、元の見出しと原文へのリンクだけを置き、入っていないメディアがあればそのことも書いておきます。機械がまとめるので間違うこともあります。公開の準備中で、ここにある画面の見出しとメディアは架空の例です。今は韓国語のみです。",
+      zh: "就像光穿过棱镜会分成多种颜色，同一则消息在每家媒体笔下也有不同色彩。Prism收集韩国国内外的新闻标题，把同一事件的标题并排放在一起，谁打开看到的都是同样的消息。不放正文，只放原标题和原文链接；有未收录的媒体也会如实写明。归类由机器完成，有时会出错。目前正在筹备公开，这里画面中的标题和媒体都是虚构示例，暂时只有韩语。",
     },
     started: { ko: "2026년 12월", en: "December 2026", ja: "2026年12月", zh: "2026年12月" },
     color: { field: "#1f4f55", ink: "#eef5f4", accent: "#a5dbd4", soft: "#2b6067" },
     device: "laptop",
-    screen: wide("/shots/same-story/main.webp", {
-      ko: "같은 일 다른 말 첫 화면. 지어낸 예시 이슈마다 다룬 국내외 언론사 수와 나라 수가 적혀 있음",
+    screen: wide("/shots/prism/main.webp", {
+      ko: "프리즘 첫 화면. 지어낸 예시 이슈마다 다룬 국내외 언론사 수와 나라 수가 적혀 있음",
       en: "Home screen with made-up example stories, each showing how many Korean and foreign outlets and countries covered it",
       ja: "トップ画面。架空の例の話題ごとに、扱った国内外のメディア数と国の数が書かれている",
       zh: "首页：每条虚构示例议题都标出报道它的国内外媒体数和国家数",
@@ -1009,7 +1009,7 @@ const list: Project[] = [
           ja: "複数の見出しに共通する言葉と、食い違う数字を分けて見せます。多くが伝えたから事実だ、とは言いません。",
           zh: "分开显示各家标题共有的词和互相矛盾的数字。不会因为多家报道就说它一定是事实。",
         },
-        shot: phone("/shots/same-story/issue.webp", {
+        shot: phone("/shots/prism/issue.webp", {
           ko: "지어낸 예시 이슈 화면. 함께 전한 것과 서로 다르게 적은 수",
           en: "A made-up example story: what outlets share and the figures that differ",
           ja: "架空の例の話題画面。共に伝えたことと食い違う数字",
@@ -1024,7 +1024,7 @@ const list: Project[] = [
           ja: "メディアごとに見出しを一つずつ、国別に並べます。見出しを押すと元の記事に移ります。",
           zh: "每家媒体一条标题，按国家并排列出。点击标题即可前往原文。",
         },
-        shot: phone("/shots/same-story/who.webp", {
+        shot: phone("/shots/prism/who.webp", {
           ko: "가상 언론사들의 예시 제목을 나라별로 늘어놓은 목록",
           en: "Example headlines from fictional outlets, listed by country",
           ja: "架空のメディアの見出し例を国別に並べた一覧",
@@ -1039,7 +1039,7 @@ const list: Project[] = [
           ja: "多くの国が扱ったのに、集めた資料の中で韓国のメディアが1社以下だった知らせを別に集めます。",
           zh: "单独收集多国都有报道、但在所收集资料中韩国媒体不超过一家的消息。",
         },
-        shot: phone("/shots/same-story/less.webp", {
+        shot: phone("/shots/prism/less.webp", {
           ko: "국내에서 적게 다룬 소식 화면. 지어낸 영어 제목 세 개",
           en: "The barely covered list with three made-up English headlines",
           ja: "国内であまり扱われなかった知らせの画面。架空の英語の見出し三つ",
@@ -1059,7 +1059,7 @@ const list: Project[] = [
     },
     roadmap: [
       { version: "v0.1", state: "done", label: { ko: "기사 제목을 모아 같은 일끼리 묶기", en: "Gather headlines and group them by event", ja: "見出しを集めて同じ出来事ごとにまとめる", zh: "收集标题并按事件归类" } },
-      { version: "v0.2", state: "done", label: { ko: "하루 두 번 자동으로 새로 만들기", en: "Automatic rebuild twice a day", ja: "一日2回の自動更新", zh: "每天自动更新两次" } },
+      { version: "v0.2", state: "done", label: { ko: "정해진 시각에 자동으로 새로 만들기", en: "Automatic scheduled updates", ja: "決まった時刻の自動更新", zh: "定时自动更新" } },
       { version: "v0.3", state: "doing", label: { ko: "잘못 묶이는 이슈 줄이기", en: "Fewer wrongly grouped stories", ja: "間違ってまとまる話題を減らす", zh: "减少归类错误" } },
       { version: "v1.0", state: "next", label: { ko: "등록과 이용 조건 확인 뒤 공개 결정", en: "Decide on release after registration and terms checks", ja: "登録と利用条件を確認してから公開を決める", zh: "确认登记与使用条件后决定是否公开" } },
     ],

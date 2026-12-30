@@ -17,7 +17,7 @@ import type { Locale } from "@/lib/i18n";
 //   카와이즈: 차 두 대가 양쪽에서 들어와 나란히 서고, 한쪽에 확인 표시가 찍힘
 //   팬심 연구소: 도장이 내려와 쾅 찍히고 붉은 자국이 남음
 //   중복 분류기: 흩어진 사진 세 장이 한 장으로 겹치고 확인 표시가 붙음
-//   같은 일 다른 말: 길이가 다른 제목 줄이 양쪽에서 들어와 한 줄에 맞춰 섬
+//   프리즘: 길이가 다른 제목 줄이 양쪽에서 들어와 한 줄에 맞춰 섬
 const HOLD = 1150;
 /** 종이 장면은 그리기·구기기·던지기 세 동작이라 조금 더 길게 */
 const HOLD_PAPER = 1750;
@@ -61,7 +61,7 @@ export function Preloader({ project: p, lang }: { project: Project; lang: Locale
           {p.id === "kawise" && <CompareScene color={p.color} />}
           {p.id === "fan-lab" && <StampScene color={p.color} />}
           {p.id === "duplicate-sorter" && <MergeScene color={p.color} />}
-          {p.id === "same-story" && <HeadlineScene color={p.color} />}
+          {p.id === "prism" && <HeadlineScene color={p.color} />}
           {!doors && <Title name={name} latin={p.latin} />}
         </motion.div>
       )}
@@ -193,7 +193,7 @@ function MergeScene({ color }: { color: Project["color"] }) {
   );
 }
 
-/** 같은 일 다른 말: 길이가 다른 제목 줄 넷이 양쪽에서 들어와 왼쪽 끝을 맞춤 */
+/** 프리즘: 길이가 다른 제목 줄 넷이 양쪽에서 들어와 왼쪽 끝을 맞춤 */
 function HeadlineScene({ color }: { color: Project["color"] }) {
   return (
     <div className="absolute inset-x-[var(--margin)] top-[24svh] mx-auto grid max-w-[36rem] gap-5">
