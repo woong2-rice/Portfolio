@@ -1,10 +1,39 @@
 // 취업용 페이지(/career)의 내용. 화면과 인쇄용 1장이 이 파일 하나를 함께 씁니다.
 // 웅이 확인한 사실만 적어요. 모르는 기간·성과는 비워 두고, 전화번호·생년월일·주소는 넣지 않습니다.
-// 한국어를 먼저 확정한 뒤 다른 언어로 옮깁니다.
+// 한국어가 기준이에요. 여기를 고치면 data/career-i18n.ts의 영어·일본어·중국어도 함께 고칩니다.
 
-export const career = {
+export type CareerPlate = { word: string; shape: "wide" | "tall" | "band"; tone: "field" | "quiet" };
+type Part = { label: string; body: string };
+export type CareerExperience = {
+  org: string;
+  plate?: CareerPlate;
+  role: string;
+  period: string;
+  /** 인쇄용 1장에 적는 기간. 없으면 연도와 period를 이어 써요 */
+  when?: string;
+  body: string;
+  print: string;
+};
+export type Career = {
+  name: string;
+  /** 인쇄용 1장에서 이름 옆에 작게 놓는 다른 표기 */
+  nameSub: string;
+  title: string;
+  description: string;
+  lead: string;
+  seeking: string;
+  email: string;
+  strengths: { title: string; body: string }[];
+  experience: { year: string; items: CareerExperience[] }[];
+  cases: { id: string; title: string; where: string; parts: Part[] }[];
+  ways: { title: string; body: string }[];
+  projects: { id: string; name: string; what: string; parts: Part[]; print: string }[];
+  background: { label: string; lines: string[] }[];
+};
+
+export const career: Career = {
   name: "조웅기",
-  nameEn: "Woonggi Cho",
+  nameSub: "Woonggi Cho",
   title: "조웅기 이력",
   description: "인천과 경기의 공공시설, 지역 현장에서 일한 조웅기의 경험과 일하는 방식",
   lead: "인천과 경기의 공공시설, 지역 현장에서 일했어요. 자료와 문서를 정리해 일을 잇는 문화유산·관광 행정 실무자예요.",
@@ -175,4 +204,4 @@ export const career = {
     { label: "자격", lines: ["한국사능력검정시험 3급 (2025년 8월)", "운전면허 1종 보통 (2019년 11월)"] },
     { label: "병역", lines: ["육군 병장 만기전역 (2022년 1월~2023년 7월)"] },
   ],
-} as const;
+};

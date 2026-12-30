@@ -194,6 +194,34 @@ a {
   --career-accent: #8fcac3;
 }
 
+/* 일본어·중국어는 띄어쓰기가 없어 글자 사이에서 줄을 바꾸고, 문장부호가 줄 앞에 오지 않게 합니다 */
+.career-ja,
+.career-zh,
+.rs-ja,
+.rs-zh {
+  word-break: normal;
+  line-break: strict;
+}
+.career-ja :is(h1, h2, h3, h4) {
+  word-break: auto-phrase;
+}
+.career-zh :is(h2, h3, h4) {
+  word-break: keep-all;
+}
+/* Pretendard에 없는 한자가 섞이면 굵기가 들쭉날쭉해져서, 본문은 그 언어의 글꼴을 먼저 씁니다 */
+.career-ja,
+.rs-ja {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, var(--font-sans);
+}
+.career-zh,
+.rs-zh {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", var(--font-sans);
+}
+:is(.career-ja, .career-zh) :is(h1, [aria-hidden]),
+:is(.rs-ja, .rs-zh) .rs-name {
+  font-family: var(--font-sans);
+}
+
 /* 인쇄용 1장: 화면에서는 숨기고, /career를 인쇄할 때는 이것만 나옵니다 */
 .resume-sheet {
   display: none;
@@ -269,5 +297,30 @@ a {
   }
   .rs-line {
     display: block;
+  }
+  /* 로마자 이름은 길고, 영어 글은 줄이 더 많아요 */
+  .rs-en .rs-name,
+  .rs-ja .rs-name,
+  .rs-zh .rs-name {
+    font-size: 32pt;
+    letter-spacing: -0.04em;
+  }
+  .rs-ja {
+    font-size: 9.5pt;
+  }
+  .rs-en {
+    font-size: 9pt;
+    line-height: 1.38;
+  }
+  .rs-en :is(.rs-lead, .rs-org) {
+    font-size: 10pt;
+  }
+  .rs-en h2 {
+    margin: 3.4mm 0 1.2mm;
+    font-size: 12pt;
+  }
+  .rs-en .rs-row {
+    grid-template-columns: 36mm 1fr;
+    margin-bottom: 1.2mm;
   }
 }

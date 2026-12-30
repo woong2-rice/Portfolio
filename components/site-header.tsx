@@ -11,8 +11,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
   const links = [
     [ui.nav.projects[lang], `${base}/#projects`],
     [ui.nav.about[lang], `${base}/#about`],
-    // 취업용 페이지는 아직 한국어만 있어요
-    ...(lang === "ko" ? [[ui.nav.career.ko, "/career"] as const] : []),
+    [ui.nav.career[lang], `${base}/career`],
     [ui.nav.contact[lang], `${base}/#contact`],
     [ui.nav.feedback[lang], `${base}/feedback`],
   ] as const;

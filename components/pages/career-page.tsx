@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Mail } from "lucide-react";
-import { career } from "@/data/career";
+import type { CareerExperience } from "@/data/career";
+import { careers, careerUi } from "@/data/career-i18n";
 import { getProject } from "@/data/projects";
 import { site } from "@/data/site";
+import { prefix, type Locale } from "@/lib/i18n";
 import { SiteFooter } from "@/components/site-footer";
 import { IphoneFrame } from "@/components/device/iphone-frame";
 import { buttonVariants } from "@/components/ui/button";
@@ -16,19 +18,27 @@ const wide = "mx-auto max-w-[80rem]";
 const section = "frame py-[clamp(5rem,10vw,10rem)]";
 const title = "text-[clamp(1.625rem,1.1rem+2vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.035em] text-balance";
 const split = "mx-auto grid max-w-[80rem] gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-[6%]";
-type Experience = (typeof career.experience)[number]["items"][number];
 
+// 표지의 이름: 글자 수가 달라 언어마다 크기를 따로 정해요. 로마자 이름은 폰에서 두 줄.
+const nameSize: Record<Locale, string> = {
+  ko: "text-[clamp(6rem,33vw,11rem)] md:text-[clamp(11rem,22vw,21rem)]",
+  en: "text-[clamp(4rem,23vw,8rem)] md:text-[clamp(7rem,15vw,14rem)]",
+  ja: "text-[clamp(3rem,17vw,8rem)] md:text-[clamp(7.5rem,16vw,14rem)]",
+  zh: "text-[clamp(4rem,23vw,8rem)] md:text-[clamp(7rem,15vw,14rem)]",
+};
 const onPaper = { ["--btn-bg" as string]: "var(--career-accent)", ["--btn-ink" as string]: "var(--bg)" };
 const onField = { ["--btn-bg" as string]: "var(--career-field-ink)", ["--btn-ink" as string]: "var(--career-field)" };
 
 // 경험 하나 = 도록의 한 쪽. 도판이 있으면 모양에 따라 글 자리가 달라지고, 짧은 경험은 글만 넉넉히 놓아요.
-function CataloguePage({ e }: { e: Experience }) {
-  const plate = "plate" in e ? e.plate : null;
+function CataloguePage({ e, lang }: { e: CareerExperience; lang: Locale }) {
+  const { plate } = e;
   const head = (
     <>
       <h4 className={title}>{e.org}</h4>
       <p className="mt-3 text-muted">
-        {e.role}, {e.period}
+        {e.role}
+        {careerUi.comma[lang]}
+        {e.period}
       </p>
     </>
   );
@@ -66,13 +76,16 @@ function CataloguePage({ e }: { e: Experience }) {
 }
 
 // 취업용 페이지: 작품보다 사람과 경험이 먼저. 채용 담당자가 이 화면 하나만 열어도 되게 만들어요.
-export function CareerPage() {
+export function CareerPage({ lang }: { lang: Locale }) {
+  const career = careers[lang];
+  const base = prefix(lang);
   return (
     <>
+      <div className={`career-${lang}`}>
       {/* 도록의 표지: 큰 이름, 그 아래 누구이고 어디로 연락하는지 */}
       <section aria-labelledby="career-title" className="frame pb-[clamp(4rem,8vw,8rem)] pt-[clamp(2rem,3vw,3rem)]">
         <div className={wide}>
-          <h1 id="career-title" className="-ml-[0.04em] text-[clamp(6rem,33vw,11rem)] font-bold leading-[0.95] tracking-[-0.06em] text-[var(--career-accent)] md:text-[clamp(11rem,22vw,21rem)]">
+          <h1 id="career-title" className={`-ml-[0.04em] font-bold leading-[0.95] tracking-[-0.06em] text-[var(--career-accent)] ${nameSize[lang]}`}>
             {career.name}
           </h1>
           <div className="mt-[clamp(2rem,3vw,3rem)] grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-[6%]">
@@ -83,9 +96,9 @@ export function CareerPage() {
             <div className="md:justify-self-end">
               <div className="flex flex-wrap gap-3">
                 <a href={`mailto:${career.email}`} className={buttonVariants({ size: "lg" })} style={onPaper}>
-                  <Mail aria-hidden /> 메일 보내기
+                  <Mail aria-hidden /> {careerUi.mail[lang]}
                 </a>
-                <PrintButton variant="quiet" style={{ ...onPaper, ["--btn-quiet-ink" as string]: "var(--career-accent)" }} />
+                <PrintButton lang={lang} variant="quiet" style={{ ...onPaper, ["--btn-quiet-ink" as string]: "var(--career-accent)" }} />
               </div>
               <p className="mt-5">{career.email}</p>
             </div>
@@ -105,17 +118,17 @@ export function CareerPage() {
       <section aria-labelledby="career-experience" className={`${section} pt-0`}>
         <div className={wide}>
           <h2 id="career-experience" data-r className="head">
-            일해 본 곳
+            {careerUi.experience[lang]}
           </h2>
           {career.experience.map((g) => (
             <div key={g.year} className="mt-[clamp(3rem,6vw,6rem)] [&+&]:mt-[clamp(6rem,12vw,12rem)]">
               <h3 data-r className="tabular text-[clamp(2.5rem,1.6rem+3.6vw,5rem)] font-bold leading-none tracking-[-0.045em] text-[var(--career-accent)]">
                 {g.year}
               </h3>
-              <ul className={`mt-[clamp(1.75rem,3vw,3rem)] grid ${g.items.some((e) => "plate" in e) ? "gap-[clamp(4rem,8vw,8rem)]" : "gap-[clamp(2.75rem,4.5vw,4.5rem)]"}`}>
+              <ul className={`mt-[clamp(1.75rem,3vw,3rem)] grid ${g.items.some((e) => e.plate) ? "gap-[clamp(4rem,8vw,8rem)]" : "gap-[clamp(2.75rem,4.5vw,4.5rem)]"}`}>
                 {g.items.map((e) => (
                   <li key={e.org}>
-                    <CataloguePage e={e} />
+                    <CataloguePage e={e} lang={lang} />
                   </li>
                 ))}
               </ul>
@@ -128,7 +141,7 @@ export function CareerPage() {
       <section aria-labelledby="career-cases" className={`${section} bg-surface`}>
         <div className="mx-auto max-w-[80rem]">
           <h2 id="career-cases" data-r className="head">
-            대표 경험 세 가지
+            {careerUi.cases[lang]}
           </h2>
           <div className="mt-12 grid gap-3">
             {career.cases.map((c, i) => (
@@ -158,7 +171,7 @@ export function CareerPage() {
       <section aria-labelledby="career-ways" className={section}>
         <div className={split}>
           <h2 id="career-ways" data-r className="head">
-            일하는 방식
+            {careerUi.ways[lang]}
           </h2>
           <ul className="grid gap-12">
             {career.ways.map((w, i) => (
@@ -175,7 +188,7 @@ export function CareerPage() {
       <section aria-labelledby="career-projects" className={`${section} bg-surface`}>
         <div className="mx-auto max-w-[80rem]">
           <h2 id="career-projects" data-r className="head">
-            직접 해 본 프로젝트
+            {careerUi.projects[lang]}
           </h2>
           <div className="mt-14 grid gap-20">
             {career.projects.map((c) => {
@@ -187,7 +200,7 @@ export function CareerPage() {
                     <IphoneFrame>
                       <Image
                         src={p.screen.src}
-                        alt={p.screen.alt.ko}
+                        alt={p.screen.alt[lang]}
                         width={p.screen.width}
                         height={p.screen.height}
                         sizes="240px"
@@ -200,7 +213,7 @@ export function CareerPage() {
                     <p className="mt-3 max-w-[52ch]">{c.what}</p>
                     <dl className="mt-8 grid gap-5">
                       {c.parts.map((x) => (
-                        <div key={x.label} className="grid gap-1 sm:grid-cols-[4rem_1fr] sm:gap-4">
+                        <div key={x.label} className={`grid gap-1 sm:gap-4 ${lang === "en" ? "sm:grid-cols-[5.5rem_1fr]" : "sm:grid-cols-[4rem_1fr]"}`}>
                           <dt className="font-bold text-[var(--career-accent)]">{x.label}</dt>
                           <dd className="max-w-[48ch]">{x.body}</dd>
                         </div>
@@ -209,12 +222,12 @@ export function CareerPage() {
                     <p className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-semibold">
                       {p.url && (
                         <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline underline-offset-4">
-                          {c.name} 열어 보기 <ArrowUpRight aria-hidden className="size-4" />
-                          <span className="sr-only">(새 창)</span>
+                          {careerUi.open[lang].replace("{name}", c.name)} <ArrowUpRight aria-hidden className="size-4" />
+                          <span className="sr-only">{careerUi.newTab[lang]}</span>
                         </a>
                       )}
-                      <Link href={`/project/${c.id}`} className="underline underline-offset-4">
-                        만든 이야기 보기
+                      <Link href={`${base}/project/${c.id}`} className="underline underline-offset-4">
+                        {careerUi.story[lang]}
                       </Link>
                     </p>
                   </div>
@@ -229,7 +242,7 @@ export function CareerPage() {
       <section aria-labelledby="career-background" className={section}>
         <div className={split}>
           <h2 id="career-background" data-r className="head">
-            학력과 자격
+            {careerUi.background[lang]}
           </h2>
           <dl className="grid gap-9">
             {career.background.map((b, i) => (
@@ -252,7 +265,7 @@ export function CareerPage() {
       <section aria-labelledby="career-contact" className="frame bg-[var(--career-field)] py-[clamp(4.5rem,8vw,7rem)] text-[var(--career-field-ink)]">
         <div className="mx-auto grid max-w-[80rem] gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-[8%]">
           <h2 id="career-contact" data-r className="head">
-            함께 일할 이야기를 기다려요
+            {careerUi.closing[lang]}
           </h2>
           <div>
             <p data-r style={delay(1)} className="text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] font-bold tracking-[-0.02em]">
@@ -261,20 +274,21 @@ export function CareerPage() {
               </a>
             </p>
             <div data-r style={delay(2)} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <PrintButton style={onField} />
+              <PrintButton lang={lang} style={onField} />
               <a href={site.contact.github} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
-                GitHub<span className="sr-only"> (새 창)</span>
+                GitHub<span className="sr-only"> {careerUi.newTab[lang]}</span>
               </a>
-              <Link href="/" className="font-semibold underline underline-offset-4">
-                만든 작품 모두 보기
+              <Link href={base || "/"} className="font-semibold underline underline-offset-4">
+                {careerUi.all[lang]}
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <SiteFooter lang="ko" />
-      <ResumeSheet />
+      <SiteFooter lang={lang} />
+      </div>
+      <ResumeSheet lang={lang} />
     </>
   );
 }
