@@ -1,7 +1,7 @@
 // /career의 영어·일본어·중국어 글과, 네 언어의 화면 글.
 // 기준은 data/career.ts의 한국어예요. 한국어의 사실이 바뀌면 여기도 함께 고칩니다.
 // 기관 이름은 각 기관이 쓰는 영문 표기를 따르고, 없으면 뜻대로 옮겼어요.
-// 이름의 한자는 확인한 적이 없어 넣지 않아요. 전시 제목 '결'도 뜻을 짐작하지 않고 소리대로 적습니다.
+// 이름의 한자(趙雄紀)는 웅이 2026-12-31에 확인했어요. 중국어는 간체로 적습니다. 전시 제목 '결'은 뜻을 짐작하지 않고 소리대로 적습니다.
 import { career, type Career } from "@/data/career";
 import type { L, Locale } from "@/lib/i18n";
 
@@ -26,7 +26,6 @@ const en: Career = {
       items: [
         {
           org: "Suwon Research Institute, Suwon Studies team",
-          plate: { word: "Suwon", shape: "wide", tone: "field" },
           role: "Mirae Naeil work experience program",
           period: "July to early September, 10 weeks",
           when: "Jul to early Sep 2026, 10 weeks",
@@ -35,7 +34,6 @@ const en: Career = {
         },
         {
           org: "‘Gyeol’, Yeoju ceramics competition exhibition",
-          plate: { word: "Gyeol", shape: "tall", tone: "quiet" },
           role: "Student practice team, Gyeonggi Museum of Ceramic Design",
           period: "April to May",
           when: "Apr to May 2026",
@@ -44,7 +42,6 @@ const en: Career = {
         },
         {
           org: "Hyundai Market culture and tourism project, Incheon",
-          plate: { word: "Modern Times", shape: "band", tone: "field" },
           role: "Youth intern",
           period: "January",
           when: "Jan 2026",
@@ -87,7 +84,6 @@ const en: Career = {
       items: [
         {
           org: "Incheon Jung-gu Facilities Management Corporation",
-          plate: { word: "Summer", shape: "wide", tone: "quiet" },
           role: "Intern, then contract employee",
           period: "July to December",
           when: "Jul to Dec 2023",
@@ -180,10 +176,10 @@ const en: Career = {
 };
 
 const ja: Career = {
-  name: "チョ・ウンギ",
-  nameSub: "조웅기 / Woonggi Cho",
-  title: "チョ・ウンギ 経歴",
-  description: "韓国・仁川と京畿の公共施設や地域の現場で働いてきたチョ・ウンギの経験と仕事の進め方",
+  name: "趙雄紀",
+  nameSub: "チョ・ウンギ / Woonggi Cho",
+  title: "趙雄紀(チョ・ウンギ) 経歴",
+  description: "韓国・仁川と京畿の公共施設や地域の現場で働いてきた趙雄紀(チョ・ウンギ)の経験と仕事の進め方",
   lead: "仁川と京畿の公共施設、地域の現場で働いてきました。資料と文書を整理して仕事をつなぐ、文化遺産・観光分野の行政実務者です。",
   seeking: "公共機関の行政や経営支援、サービスや事業の企画の仕事を探しています。",
   email: career.email,
@@ -200,7 +196,6 @@ const ja: Career = {
       items: [
         {
           org: "水原市政研究院 水原学研究チーム",
-          plate: { word: "水原", shape: "wide", tone: "field" },
           role: "就業体験プログラム「ミレネイル」",
           period: "7月〜9月初め、10週間",
           when: "2026年7月〜9月初め、10週間",
@@ -209,7 +204,6 @@ const ja: Career = {
         },
         {
           org: "驪州陶磁器公募展の展示「キョル」",
-          plate: { word: "キョル", shape: "tall", tone: "quiet" },
           role: "学生実習チーム、京畿生活陶磁美術館",
           period: "4月〜5月",
           when: "2026年4月〜5月",
@@ -218,7 +212,6 @@ const ja: Career = {
         },
         {
           org: "仁川・現代市場 文化観光型事業",
-          plate: { word: "モダンタイムズ", shape: "band", tone: "field" },
           role: "青年インターン",
           period: "1月",
           when: "2026年1月",
@@ -261,7 +254,6 @@ const ja: Career = {
       items: [
         {
           org: "仁川中区施設管理公団",
-          plate: { word: "夏", shape: "wide", tone: "quiet" },
           role: "インターン後、契約職員",
           period: "7月〜12月",
           when: "2023年7月〜12月",
@@ -354,10 +346,10 @@ const ja: Career = {
 };
 
 const zh: Career = {
-  name: "Woonggi Cho",
-  nameSub: "조웅기",
-  title: "Woonggi Cho 履历",
-  description: "Woonggi Cho 在韩国仁川和京畿的公共设施与地方现场的工作经历和做事方式",
+  name: "赵雄纪",
+  nameSub: "Woonggi Cho / 조웅기",
+  title: "赵雄纪 履历",
+  description: "赵雄纪在韩国仁川和京畿的公共设施与地方现场的工作经历和做事方式",
   lead: "我在仁川和京畿的公共设施与地方现场工作过，是一名文化遗产与旅游领域的行政实务人员，通过整理资料和文件让工作衔接起来。",
   seeking: "正在寻找公共机构行政、经营支持，以及服务与项目策划方面的工作。",
   email: career.email,
@@ -374,7 +366,6 @@ const zh: Career = {
       items: [
         {
           org: "水原市政研究院 水原学研究组",
-          plate: { word: "水原", shape: "wide", tone: "field" },
           role: "“未来明日”工作体验项目",
           period: "7月至9月初，10周",
           when: "2026年7月至9月初，10周",
@@ -383,7 +374,6 @@ const zh: Career = {
         },
         {
           org: "骊州陶瓷公募展展览“Gyeol”",
-          plate: { word: "Gyeol", shape: "tall", tone: "quiet" },
           role: "学生实习组，京畿生活陶瓷美术馆",
           period: "4月至5月",
           when: "2026年4月至5月",
@@ -392,7 +382,6 @@ const zh: Career = {
         },
         {
           org: "仁川现代市场 文化旅游型项目",
-          plate: { word: "Modern Times", shape: "band", tone: "field" },
           role: "青年实习生",
           period: "1月",
           when: "2026年1月",
@@ -435,7 +424,6 @@ const zh: Career = {
       items: [
         {
           org: "仁川中区设施管理公团",
-          plate: { word: "夏天", shape: "wide", tone: "quiet" },
           role: "实习生，之后为合同制员工",
           period: "7月至12月",
           when: "2023年7月至12月",
