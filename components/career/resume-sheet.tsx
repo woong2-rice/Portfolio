@@ -20,22 +20,24 @@ export function ResumeSheet() {
       </p>
 
       <h2>할 수 있는 일</h2>
-      {career.strengths.map((s) => (
-        <div key={s.title} className="rs-row">
-          <p>
-            <b>{s.title}</b>
-          </p>
-          <p>{s.body}</p>
-        </div>
-      ))}
+      <div className="rs-cols">
+        {career.strengths.map((s) => (
+          <div key={s.title}>
+            <p>
+              <b>{s.title}</b>
+            </p>
+            <p>{s.body}</p>
+          </div>
+        ))}
+      </div>
 
       <h2>경험</h2>
       {career.experience.flatMap((g) =>
         g.items.map((e) => (
           <div key={e.org} className="rs-row">
-            <p>{e.period.startsWith("20") ? e.period : `${g.year}년 ${e.period}`}</p>
+            <p className="rs-when">{e.period.startsWith("20") ? e.period : `${g.year}년 ${e.period}`}</p>
             <p>
-              <b>{e.org}</b> {e.role}
+              <b className="rs-org">{e.org}</b> {e.role}
               <br />
               {e.print}
             </p>
