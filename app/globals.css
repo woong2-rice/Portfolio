@@ -223,10 +223,10 @@ a {
     align-items: flex-end;
   }
   .rs-name {
-    font-size: 26pt;
+    font-size: 40pt;
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
+    line-height: 1;
+    letter-spacing: -0.06em;
     color: #06525c;
   }
   .rs-name span {
@@ -243,7 +243,7 @@ a {
     font-size: 11pt;
   }
   .resume-sheet h2 {
-    margin: 6mm 0 2.5mm;
+    margin: 4.5mm 0 2mm;
     font-size: 13pt;
     font-weight: 700;
     color: #06525c;
@@ -251,10 +251,21 @@ a {
   }
   .rs-row {
     display: grid;
-    grid-template-columns: 42mm 1fr;
-    gap: 5mm;
-    margin-bottom: 2.2mm;
+    grid-template-columns: 44mm 1fr;
+    gap: 3mm;
+    margin-bottom: 1.7mm;
     break-inside: avoid;
+  }
+  .rs-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6mm;
+  }
+  .rs-when {
+    color: #06525c;
+  }
+  .rs-org {
+    font-size: 11pt;
   }
   .rs-line {
     display: block;

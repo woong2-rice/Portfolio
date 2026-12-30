@@ -7,78 +7,126 @@ import { site } from "@/data/site";
 import { SiteFooter } from "@/components/site-footer";
 import { IphoneFrame } from "@/components/device/iphone-frame";
 import { buttonVariants } from "@/components/ui/button";
+import { Plate } from "@/components/career/plate";
 import { PrintButton } from "@/components/career/print-button";
 import { ResumeSheet } from "@/components/career/resume-sheet";
 
 const delay = (d: number) => ({ ["--d" as string]: d });
-const section = "frame py-[clamp(5rem,9vw,8.5rem)]";
-const split = "mx-auto grid max-w-[72rem] gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-[6%]";
+const wide = "mx-auto max-w-[80rem]";
+const section = "frame py-[clamp(5rem,10vw,10rem)]";
+const title = "text-[clamp(1.625rem,1.1rem+2vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.035em] text-balance";
+const split = "mx-auto grid max-w-[80rem] gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-[6%]";
+type Experience = (typeof career.experience)[number]["items"][number];
+
+const onPaper = { ["--btn-bg" as string]: "var(--career-accent)", ["--btn-ink" as string]: "var(--bg)" };
 const onField = { ["--btn-bg" as string]: "var(--career-field-ink)", ["--btn-ink" as string]: "var(--career-field)" };
+
+// 경험 하나 = 도록의 한 쪽. 도판이 있으면 모양에 따라 글 자리가 달라지고, 짧은 경험은 글만 넉넉히 놓아요.
+function CataloguePage({ e }: { e: Experience }) {
+  const plate = "plate" in e ? e.plate : null;
+  const head = (
+    <>
+      <h4 className={title}>{e.org}</h4>
+      <p className="mt-3 text-muted">
+        {e.role}, {e.period}
+      </p>
+    </>
+  );
+  const body = <p className="max-w-[46ch] text-[clamp(1.0625rem,1rem+0.4vw,1.3125rem)] leading-[1.65]">{e.body}</p>;
+
+  if (!plate || plate.shape === "wide") {
+    return (
+      <article>
+        {plate && (
+          <div data-r className="mb-[clamp(1.5rem,3vw,2.75rem)]">
+            <Plate {...plate} />
+          </div>
+        )}
+        <div className="grid gap-5 md:grid-cols-2 md:gap-[6%]">
+          <div data-r>{head}</div>
+          <div data-r style={delay(1)}>
+            {body}
+          </div>
+        </div>
+      </article>
+    );
+  }
+  const tall = plate.shape === "tall";
+  return (
+    <article className={`grid gap-7 md:items-end md:gap-[6%] ${tall ? "md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" : "md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]"}`}>
+      <div data-r className={tall ? undefined : "md:order-2"}>
+        <Plate {...plate} />
+      </div>
+      <div data-r style={delay(1)}>
+        {head}
+        <div className="mt-6">{body}</div>
+      </div>
+    </article>
+  );
+}
 
 // 취업용 페이지: 작품보다 사람과 경험이 먼저. 채용 담당자가 이 화면 하나만 열어도 되게 만들어요.
 export function CareerPage() {
   return (
     <>
-      {/* 첫 화면: 누구이고, 무엇을 해 봤고, 어디로 연락하는지 */}
-      <section aria-labelledby="career-title" className="frame bg-[var(--career-field)] py-[clamp(4rem,8vw,7.5rem)] text-[var(--career-field-ink)]">
-        <div className="mx-auto grid max-w-[72rem] gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-[8%]">
-          <div>
-            <h1 id="career-title" className="text-[clamp(4rem,2rem+9vw,9.5rem)] font-bold leading-none tracking-[-0.05em]">
-              {career.name}
-            </h1>
-            <p className="lead mt-8 max-w-[30ch]">{career.lead}</p>
-            <p className="mt-4 max-w-[42ch]">{career.seeking}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a href={`mailto:${career.email}`} className={buttonVariants({ size: "lg" })} style={onField}>
-                <Mail aria-hidden /> 메일 보내기
-              </a>
-              <PrintButton variant="quiet" style={{ ...onField, ["--btn-quiet-ink" as string]: "var(--career-field-ink)" }} />
+      {/* 도록의 표지: 큰 이름, 그 아래 누구이고 어디로 연락하는지 */}
+      <section aria-labelledby="career-title" className="frame pb-[clamp(4rem,8vw,8rem)] pt-[clamp(2rem,3vw,3rem)]">
+        <div className={wide}>
+          <h1 id="career-title" className="-ml-[0.04em] text-[clamp(6rem,33vw,11rem)] font-bold leading-[0.95] tracking-[-0.06em] text-[var(--career-accent)] md:text-[clamp(11rem,22vw,21rem)]">
+            {career.name}
+          </h1>
+          <div className="mt-[clamp(2rem,3vw,3rem)] grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-[6%]">
+            <div>
+              <p className="lead max-w-[32ch] font-semibold">{career.lead}</p>
+              <p className="mt-4 max-w-[42ch]">{career.seeking}</p>
             </div>
-            <p className="mt-5">{career.email}</p>
+            <div className="md:justify-self-end">
+              <div className="flex flex-wrap gap-3">
+                <a href={`mailto:${career.email}`} className={buttonVariants({ size: "lg" })} style={onPaper}>
+                  <Mail aria-hidden /> 메일 보내기
+                </a>
+                <PrintButton variant="quiet" style={{ ...onPaper, ["--btn-quiet-ink" as string]: "var(--career-accent)" }} />
+              </div>
+              <p className="mt-5">{career.email}</p>
+            </div>
           </div>
-          <ul className="grid content-end gap-9">
+          <ul className="mt-[clamp(3.5rem,5vw,5rem)] grid gap-10 md:grid-cols-3 md:gap-[5%]">
             {career.strengths.map((s) => (
               <li key={s.title}>
-                <h2 className="text-[1.5rem] font-bold leading-snug tracking-[-0.025em]">{s.title}</h2>
-                <p className="mt-2 max-w-[38ch]">{s.body}</p>
+                <h2 className="text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-bold leading-snug tracking-[-0.03em]">{s.title}</h2>
+                <p className="mt-3 max-w-[36ch]">{s.body}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* 경험: 최근 것부터 */}
-      <section aria-labelledby="career-experience" className={section}>
-        <div className="mx-auto max-w-[72rem]">
+      {/* 경험: 최근 것부터. 하나하나가 도록의 한 쪽 */}
+      <section aria-labelledby="career-experience" className={`${section} pt-0`}>
+        <div className={wide}>
           <h2 id="career-experience" data-r className="head">
             일해 본 곳
           </h2>
-          <div className="mt-14 grid gap-16">
-            {career.experience.map((g) => (
-              <div key={g.year} className="grid gap-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-[6%]">
-                <h3 data-r className="head tabular text-[var(--career-accent)]">
-                  {g.year}
-                </h3>
-                <ul className="grid gap-10">
-                  {g.items.map((e, i) => (
-                    <li key={e.org} data-r style={delay(i)}>
-                      <h4 className="text-[1.5rem] font-bold leading-snug tracking-[-0.02em]">{e.org}</h4>
-                      <p className="mt-1 text-muted">
-                        {e.role}, {e.period}
-                      </p>
-                      <p className="mt-3 max-w-[52ch]">{e.body}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {career.experience.map((g) => (
+            <div key={g.year} className="mt-[clamp(3rem,6vw,6rem)] [&+&]:mt-[clamp(6rem,12vw,12rem)]">
+              <h3 data-r className="tabular text-[clamp(2.5rem,1.6rem+3.6vw,5rem)] font-bold leading-none tracking-[-0.045em] text-[var(--career-accent)]">
+                {g.year}
+              </h3>
+              <ul className={`mt-[clamp(1.75rem,3vw,3rem)] grid ${g.items.some((e) => "plate" in e) ? "gap-[clamp(4rem,8vw,8rem)]" : "gap-[clamp(2.75rem,4.5vw,4.5rem)]"}`}>
+                {g.items.map((e) => (
+                  <li key={e.org}>
+                    <CataloguePage e={e} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* 대표 경험 세 가지: 눌러서 자세히 */}
       <section aria-labelledby="career-cases" className={`${section} bg-surface`}>
-        <div className="mx-auto max-w-[72rem]">
+        <div className="mx-auto max-w-[80rem]">
           <h2 id="career-cases" data-r className="head">
             대표 경험 세 가지
           </h2>
@@ -87,8 +135,8 @@ export function CareerPage() {
               <details key={c.id} id={c.id} open={i === 0} data-r style={delay(i)} className="group bg-bg">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 p-[clamp(1.25rem,3vw,2.25rem)] [&::-webkit-details-marker]:hidden">
                   <div>
-                    <h3 className="text-[clamp(1.25rem,0.98rem+1.15vw,1.875rem)] font-bold leading-snug tracking-[-0.025em]">{c.title}</h3>
-                    <span className="mt-1 block text-muted">{c.where}</span>
+                    <h3 className={title}>{c.title}</h3>
+                    <span className="mt-2 block text-muted">{c.where}</span>
                   </div>
                   <ChevronDown aria-hidden className="size-7 shrink-0 text-[var(--career-accent)] transition-transform duration-300 group-open:rotate-180" />
                 </summary>
@@ -115,7 +163,7 @@ export function CareerPage() {
           <ul className="grid gap-12">
             {career.ways.map((w, i) => (
               <li key={w.title} data-r style={delay(i)}>
-                <h3 className="text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] font-bold leading-snug tracking-[-0.025em]">{w.title}</h3>
+                <h3 className={title}>{w.title}</h3>
                 <p className="mt-3 max-w-[52ch]">{w.body}</p>
               </li>
             ))}
@@ -125,7 +173,7 @@ export function CareerPage() {
 
       {/* 직접 해 본 프로젝트: 문제, 판단, 결과 */}
       <section aria-labelledby="career-projects" className={`${section} bg-surface`}>
-        <div className="mx-auto max-w-[72rem]">
+        <div className="mx-auto max-w-[80rem]">
           <h2 id="career-projects" data-r className="head">
             직접 해 본 프로젝트
           </h2>
@@ -148,7 +196,7 @@ export function CareerPage() {
                     </IphoneFrame>
                   </div>
                   <div data-r style={delay(1)}>
-                    <h3 className="text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] font-bold leading-snug tracking-[-0.025em]">{c.name}</h3>
+                    <h3 className={title}>{c.name}</h3>
                     <p className="mt-3 max-w-[52ch]">{c.what}</p>
                     <dl className="mt-8 grid gap-5">
                       {c.parts.map((x) => (
@@ -202,7 +250,7 @@ export function CareerPage() {
 
       {/* 연락 */}
       <section aria-labelledby="career-contact" className="frame bg-[var(--career-field)] py-[clamp(4.5rem,8vw,7rem)] text-[var(--career-field-ink)]">
-        <div className="mx-auto grid max-w-[72rem] gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-[8%]">
+        <div className="mx-auto grid max-w-[80rem] gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-[8%]">
           <h2 id="career-contact" data-r className="head">
             함께 일할 이야기를 기다려요
           </h2>

@@ -17,13 +17,14 @@ export const career = {
     { title: "사업 기획", body: "전통시장 상권을 분석해 행사 기획서를 쓰고, 서비스를 기획해 공개하고 운영하고 있어요." },
   ],
 
-  /** 최근 것부터 */
+  /** 최근 것부터. plate는 도록의 도판처럼 크게 놓는 낱말이고, 본문에 이미 있는 말만 써요 */
   experience: [
     {
       year: "2026",
       items: [
         {
           org: "수원시정연구원 수원학연구팀",
+          plate: { word: "수원", shape: "wide", tone: "field" },
           role: "미래내일 일경험",
           period: "7월~9월 초, 10주",
           body: "수원의 역사 자료를 조사하고 정리했어요. 신문 사료를 엑셀 자료로 옮기고, 한글 문서 133건을 파이썬으로 변환했어요.",
@@ -31,6 +32,7 @@ export const career = {
         },
         {
           org: "여주도자기 공모전 전시 ‘결’",
+          plate: { word: "결", shape: "tall", tone: "quiet" },
           role: "학생 실습팀, 경기생활도자미술관",
           period: "4월~5월",
           body: "관람 동선과 작품 배치를 기획하고, 설치와 관람객 응대까지 맡았어요.",
@@ -38,6 +40,7 @@ export const career = {
         },
         {
           org: "인천 현대시장 문화관광형사업",
+          plate: { word: "모던타임즈", shape: "band", tone: "field" },
           role: "청년인턴",
           period: "1월",
           body: "‘모던타임즈’ 행사 기획서를 직접 쓰고, WEST Bridge 발표에서 상권 분석부터 축제 계획까지 다뤘어요. 점포 12곳과 품목 162개를 다룬 스마트 현대시장 결과보고서 작성도 지원했어요.",
@@ -76,6 +79,7 @@ export const career = {
       items: [
         {
           org: "인천중구시설관리공단",
+          plate: { word: "여름", shape: "wide", tone: "quiet" },
           role: "인턴 뒤 계약직",
           period: "7월~12월",
           body: "여름에는 어린이 물놀이시설의 안전과 수질을 관리하고 폭우에 미리 대비했어요. 계약직으로 이어서 일하며 종량제봉투 재고와 창고를 관리했어요.",
