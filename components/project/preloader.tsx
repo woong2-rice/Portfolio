@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
-import { CarFront, Check, Plane, Trophy } from "lucide-react";
+import { CarFront, Check, Image as Photo, Plane, Stamp, Trophy } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Project } from "@/data/projects";
 import type { Locale } from "@/lib/i18n";
@@ -15,6 +15,9 @@ import type { Locale } from "@/lib/i18n";
 //   삼국지 3부작: 칼과 창이 부딪히며 불꽃이 튀고, 그 자리에서 누런 새 하늘(황천)이 열림
 //   세계 어딘가의 나: 도트 지구가 돌다가 위에서 화살표가 '툭' 떨어져 꽂히고, 그 자리에서 물결이 퍼짐
 //   카와이즈: 차 두 대가 양쪽에서 들어와 나란히 서고, 한쪽에 확인 표시가 찍힘
+//   팬심 연구소: 도장이 내려와 쾅 찍히고 붉은 자국이 남음
+//   중복 분류기: 흩어진 사진 세 장이 한 장으로 겹치고 확인 표시가 붙음
+//   같은 일 다른 말: 길이가 다른 제목 줄이 양쪽에서 들어와 한 줄에 맞춰 섬
 const HOLD = 1150;
 /** 종이 장면은 그리기·구기기·던지기 세 동작이라 조금 더 길게 */
 const HOLD_PAPER = 1750;
@@ -56,6 +59,9 @@ export function Preloader({ project: p, lang }: { project: Project; lang: Locale
           {p.id === "sangokushi" && <ClashScene />}
           {p.id === "history-regression" && <EarthScene />}
           {p.id === "kawise" && <CompareScene color={p.color} />}
+          {p.id === "fan-lab" && <StampScene color={p.color} />}
+          {p.id === "duplicate-sorter" && <MergeScene color={p.color} />}
+          {p.id === "same-story" && <HeadlineScene color={p.color} />}
           {!doors && <Title name={name} latin={p.latin} />}
         </motion.div>
       )}
@@ -128,6 +134,78 @@ function CompareScene({ color }: { color: Project["color"] }) {
             </motion.span>
           )}
         </motion.div>
+      ))}
+    </div>
+  );
+}
+
+/** 팬심 연구소: 도장이 위에서 내려와 찍히고, 떠난 자리에 둥근 자국이 남음 */
+function StampScene({ color }: { color: Project["color"] }) {
+  return (
+    <div className="absolute inset-x-0 top-[24svh] flex justify-center">
+      <div className="relative grid size-[clamp(9rem,24vw,15rem)] place-items-center">
+        <motion.span
+          className="absolute inset-0 rounded-full border-[0.5rem]"
+          style={{ borderColor: color.accent, rotate: -12 }}
+          initial={{ opacity: 0, scale: 1.12 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.42, duration: 0.14 }}
+        />
+        <motion.div
+          initial={{ y: -320, rotate: -14 }}
+          animate={{ y: [-320, 0, 0, -70], rotate: [-14, 0, 0, 6] }}
+          transition={{ duration: 0.95, times: [0, 0.44, 0.6, 1], ease: "easeInOut" }}
+        >
+          <Stamp className="size-[clamp(5rem,14vw,9rem)]" strokeWidth={1.3} />
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+/** 중복 분류기: 흩어진 사진 세 장이 가운데 한 장으로 겹치고 확인 표시가 붙음 */
+function MergeScene({ color }: { color: Project["color"] }) {
+  return (
+    <div className="absolute inset-x-0 top-[26svh] flex justify-center">
+      <div className="relative size-[clamp(8rem,20vw,13rem)]">
+        {[-1, 1, 0].map((side) => (
+          <motion.div
+            key={side}
+            className="absolute inset-0"
+            initial={{ x: `${side * 105}%`, rotate: side * 9, opacity: 1 }}
+            animate={{ x: 0, rotate: 0, opacity: side === 0 ? 1 : 0 }}
+            transition={{ delay: 0.2, duration: 0.5, ease: EASE, opacity: { delay: 0.65, duration: 0.05 } }}
+          >
+            <Photo className="size-full" strokeWidth={1.1} />
+          </motion.div>
+        ))}
+        <motion.span
+          className="absolute right-0 top-0 grid size-12 place-items-center rounded-full text-white"
+          style={{ backgroundColor: color.accent }}
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 0.7, duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
+        >
+          <Check className="size-7" strokeWidth={3} />
+        </motion.span>
+      </div>
+    </div>
+  );
+}
+
+/** 같은 일 다른 말: 길이가 다른 제목 줄 넷이 양쪽에서 들어와 왼쪽 끝을 맞춤 */
+function HeadlineScene({ color }: { color: Project["color"] }) {
+  return (
+    <div className="absolute inset-x-[var(--margin)] top-[24svh] mx-auto grid max-w-[36rem] gap-5">
+      {[92, 64, 80, 48].map((width, i) => (
+        <motion.span
+          key={width}
+          className="block h-[clamp(1.25rem,3svh,2rem)]"
+          style={{ width: `${width}%`, backgroundColor: i === 0 ? color.accent : color.ink }}
+          initial={{ x: i % 2 ? "110vw" : "-110vw" }}
+          animate={{ x: 0 }}
+          transition={{ delay: i * 0.1, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        />
       ))}
     </div>
   );
