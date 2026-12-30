@@ -763,13 +763,13 @@ const list: Project[] = [
     ],
   },
 
-  // ───────────────────────── 중복 분류기 ─────────────────────────
+  // ───────────────────────── 번트시프트 ─────────────────────────
   {
     id: "duplicate-sorter",
-    name: { ko: "중복 분류기", en: "Duplicate Sorter", ja: "重複仕分け機", zh: "重复文件分类器" },
-    latin: "Duplicate Sorter",
+    name: { ko: "번트시프트", en: "Burnt Sift", ja: "バーントシフト", zh: "Burnt Sift" },
+    latin: "Burnt Sift",
     status: "dev",
-    statusLabel: { ko: "개발 중", en: "In development", ja: "開発中", zh: "开发中" },
+    statusLabel: { ko: "테스트 공개 중", en: "Open beta", ja: "テスト公開中", zh: "公开测试中" },
     kind: { ko: "사진·영상 정리 도구", en: "Photo and video clean-up tool", ja: "写真・動画の整理ツール", zh: "照片与视频整理工具" },
     tagline: {
       ko: "겹친 사진은 한 장만",
@@ -784,19 +784,20 @@ const list: Project[] = [
       zh: "从层层堆叠的照片里，帮你挑出真正该留下的那一张",
     },
     summary: {
-      ko: "사진 폴더를 열면 메신저를 돌고 돌아 남은 사본이 몇 장씩 겹쳐 있어요. PC 폴더를 한 번 훑어 똑같거나 비슷한 사진과 영상을 묶고, 묶음마다 남길 한 장을 까닭과 함께 권해요. 정리한 파일은 바로 지우지 않고 보관 폴더로 옮겨 두니 제자리로 되돌릴 수 있고, 사진은 PC 밖으로 나가지 않아요. 크롬과 엣지에서 쓰는 PC판을 만들고 있어요. 이름은 가제이고 아직 공개 전이에요.",
-      en: "Open a photo folder and you find copies that have been round and round the chat apps. This tool scans a PC folder, groups identical or similar photos and videos, and suggests one to keep in each group, with the reason. Tidied files are not deleted but moved to a holding folder, so you can put them back, and your photos never leave the PC. The PC version for Chrome and Edge is in the works. The name is provisional and it is not public yet. Korean only for now.",
-      ja: "写真フォルダを開くと、メッセンジャーを巡り巡って残ったコピーが何枚も重なっています。PCのフォルダをひと通り見て、同じものや似た写真・動画をまとめ、グループごとに残す一枚を理由と一緒にすすめます。整理したファイルはすぐに消さず保管フォルダに移すので元に戻せて、写真はPCの外に出ません。ChromeとEdgeで使うPC版を作っています。名前は仮のもので、まだ公開前です。今は韓国語のみです。",
-      zh: "打开照片文件夹，总有几张在聊天软件里转来转去留下的副本叠在一起。它会扫描电脑文件夹，把相同或相似的照片和视频归在一起，并为每组推荐该留下的一张，附上理由。整理后的文件不会马上删除，而是移到保管文件夹，可以放回原处；照片不会离开电脑。目前正在制作用于Chrome和Edge的电脑版。名称为暂定，尚未公开，暂时只有韩语。",
+      ko: "사진 폴더를 열면 메신저를 돌고 돌아 남은 사본이 몇 장씩 겹쳐 있어요. PC 폴더를 한 번 훑어 똑같거나 비슷한 사진과 영상을 묶고, 묶음마다 남길 한 장을 까닭과 함께 권해요. 정리한 파일은 바로 지우지 않고 보관 폴더로 옮겨 두니 제자리로 되돌릴 수 있고, 사진은 PC 밖으로 나가지 않아요. PC의 크롬과 엣지에서 바로 쓸 수 있고, 처음이라면 연습용 그림으로 먼저 해 볼 수 있어요.",
+      en: "Open a photo folder and you find copies that have been round and round the chat apps. This tool scans a PC folder, groups identical or similar photos and videos, and suggests one to keep in each group, with the reason. Tidied files are not deleted but moved to a holding folder, so you can put them back, and your photos never leave the PC. It runs in Chrome and Edge on a PC, and you can try it on practice images first. Korean only for now.",
+      ja: "写真フォルダを開くと、メッセンジャーを巡り巡って残ったコピーが何枚も重なっています。PCのフォルダをひと通り見て、同じものや似た写真・動画をまとめ、グループごとに残す一枚を理由と一緒にすすめます。整理したファイルはすぐに消さず保管フォルダに移すので元に戻せて、写真はPCの外に出ません。PCのChromeとEdgeですぐに使えて、初めてなら練習用の絵で先に試せます。今は韓国語のみです。",
+      zh: "打开照片文件夹，总有几张在聊天软件里转来转去留下的副本叠在一起。它会扫描电脑文件夹，把相同或相似的照片和视频归在一起，并为每组推荐该留下的一张，附上理由。整理后的文件不会马上删除，而是移到保管文件夹，可以放回原处；照片不会离开电脑。在电脑的Chrome和Edge中即可使用，第一次可以先用练习图试一试。暂时只有韩语。",
     },
+    url: "https://burnt-sift.pages.dev",
     started: { ko: "2026년 12월", en: "December 2026", ja: "2026年12月", zh: "2026年12月" },
-    color: { field: "#e4f0e8", ink: "#16241c", accent: "#18673f", soft: "#d0e4d7" },
+    color: { field: "#faeadf", ink: "#2a1a12", accent: "#a83a0b", soft: "#f2d6c5" },
     device: "laptop",
     screen: wide("/shots/duplicate-sorter/main.webp", {
-      ko: "중복 분류기 PC 화면. 앱이 만든 연습용 그림 네 장이 '똑같음'으로 묶이고, 한 장에 '남기기 추천' 표시",
-      en: "Duplicate Sorter on a PC: four practice images made by the app grouped as identical, one marked as the one to keep",
-      ja: "重複仕分け機のPC画面。アプリが作った練習用の絵4枚が「同じ」にまとまり、1枚に「残すのをおすすめ」の印",
-      zh: "重复文件分类器电脑界面：应用生成的四张练习图被归为“完全相同”，其中一张标记为推荐保留",
+      ko: "번트시프트 PC 화면. 연습용 그림이 '똑같음' 묶음으로 나뉘고, 묶음마다 한 장에 초록색 '남기기 추천' 표시",
+      en: "Burnt Sift on a PC: practice images sorted into identical groups, with the one to keep marked in green in each",
+      ja: "バーントシフトのPC画面。練習用の絵が「同じ」グループに分かれ、グループごとに1枚へ緑の「残すのをおすすめ」の印",
+      zh: "Burnt Sift电脑界面：练习图被分成若干“完全相同”的分组，每组有一张以绿色标记为推荐保留",
     }),
     features: [
       {
@@ -859,7 +860,9 @@ const list: Project[] = [
       { version: "v0.1", state: "done", label: { ko: "똑같은 파일 찾기, 정리와 되돌리기", en: "Find identical files, clean up, undo", ja: "同じファイル探し、整理と元に戻す", zh: "查找相同文件、整理与还原" } },
       { version: "v0.2", state: "done", label: { ko: "비슷한 사진, 일부가 같은 영상, HEIC 사진", en: "Similar photos, partly matching videos, HEIC", ja: "似た写真、一部が同じ動画、HEIC写真", zh: "相似照片、部分相同的视频、HEIC照片" } },
       { version: "v0.3", state: "doing", label: { ko: "실제 사진 폴더로 시험하기", en: "Trying it on real photo folders", ja: "実際の写真フォルダで試す", zh: "用真实照片文件夹测试" } },
-      { version: "v1.0", state: "next", label: { ko: "이름을 정하고 PC판 공개", en: "Settle the name and release the PC version", ja: "名前を決めてPC版を公開", zh: "确定名称并公开电脑版" } },
+      { version: "v0.4", state: "done", label: { ko: "이름을 정하고 새 화면으로 테스트 공개", en: "New name, new look, open beta", ja: "名前を決め、新しい画面でテスト公開", zh: "确定名称，以新界面公开测试" } },
+      { version: "v1.0", state: "next", label: { ko: "PC판 정식 공개", en: "Full release of the PC version", ja: "PC版の正式公開", zh: "电脑版正式发布" } },
+      { version: "v1.1", state: "next", label: { ko: "안드로이드 앱", en: "Android app", ja: "Androidアプリ", zh: "安卓应用" } },
     ],
   },
 
