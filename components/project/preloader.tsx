@@ -16,7 +16,7 @@ import type { Locale } from "@/lib/i18n";
 //   세계 어딘가의 나: 도트 지구가 돌다가 위에서 화살표가 '툭' 떨어져 꽂히고, 그 자리에서 물결이 퍼짐
 //   카와이즈: 차 두 대가 양쪽에서 들어와 나란히 서고, 한쪽에 확인 표시가 찍힘
 //   팬심 연구소: 도장이 내려와 쾅 찍히고 붉은 자국이 남음
-//   번트시프트: 흩어진 사진 세 장이 한 장으로 겹치고 확인 표시가 붙음
+//   Burnt Sift: 흩어진 사진 세 장이 한 장으로 겹치고 확인 표시가 붙음
 //   프리즘: 길이가 다른 제목 줄이 양쪽에서 들어와 한 줄에 맞춰 섬
 const HOLD = 1150;
 /** 종이 장면은 그리기·구기기·던지기 세 동작이라 조금 더 길게 */
@@ -163,7 +163,7 @@ function StampScene({ color }: { color: Project["color"] }) {
   );
 }
 
-/** 번트시프트: 흩어진 사진 세 장이 가운데 한 장으로 겹치고 확인 표시가 붙음 */
+/** Burnt Sift: 흩어진 사진 세 장이 가운데 한 장으로 겹치고 확인 표시가 붙음 */
 function MergeScene({ color }: { color: Project["color"] }) {
   return (
     <div className="absolute inset-x-0 top-[26svh] flex justify-center">
