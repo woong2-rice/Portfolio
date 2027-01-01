@@ -15,7 +15,8 @@ export function Hero({ lang }: { lang: Locale }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="frame flex min-h-[calc(76svh-4rem)] flex-col items-center justify-center pb-12 pt-10 text-center"
+      // 휴대폰에서는 글 높이만큼만 차지해서 첫 작품이 바로 이어 보인다
+      className="frame flex flex-col items-center justify-center pb-4 pt-14 text-center md:min-h-[calc(76svh-4rem)] md:pb-12 md:pt-10"
     >
       <h1
         id="hero-title"
@@ -32,7 +33,7 @@ export function Hero({ lang }: { lang: Locale }) {
         data-r
         style={{ ["--d" as string]: 2 }}
         aria-label={ui.nav.down[lang]}
-        className="mt-[8svh] grid size-12 place-items-center text-ink transition-transform hover:translate-y-1"
+        className="mt-5 grid size-12 place-items-center text-ink transition-transform hover:translate-y-1 md:mt-[8svh]"
       >
         <ChevronDown aria-hidden className="size-7 animate-[nudge_2.4s_ease-in-out_infinite]" />
       </Link>
@@ -57,6 +58,7 @@ function Exhibit({ project: p, lang, tone, first }: { project: Project; lang: Lo
       className={cn(
         "frame flex min-h-[100svh] flex-col items-center justify-center gap-[clamp(1.75rem,4svh,3rem)] py-[clamp(3rem,6svh,5rem)]",
         tone === "surface" ? "bg-surface" : "bg-bg",
+        first && "max-md:min-h-0", // 휴대폰에서 제목과 첫 작품 사이가 비지 않게
       )}
     >
       {/* 기기가 화면 높이의 60% 이상을 차지하도록 */}
