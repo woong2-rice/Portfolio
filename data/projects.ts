@@ -763,10 +763,10 @@ const list: Project[] = [
     ],
   },
 
-  // ───────────────────────── 번트시프트 ─────────────────────────
+  // ───────────────────────── Burnt Sift ─────────────────────────
   {
     id: "duplicate-sorter",
-    name: { ko: "번트시프트", en: "Burnt Sift", ja: "バーントシフト", zh: "Burnt Sift" },
+    name: { ko: "Burnt Sift", en: "Burnt Sift", ja: "Burnt Sift", zh: "Burnt Sift" },
     latin: "Burnt Sift",
     status: "dev",
     statusLabel: { ko: "테스트 공개 중", en: "Open beta", ja: "テスト公開中", zh: "公开测试中" },
@@ -794,9 +794,9 @@ const list: Project[] = [
     color: { field: "#faeadf", ink: "#2a1a12", accent: "#a83a0b", soft: "#f2d6c5" },
     device: "laptop",
     screen: wide("/shots/duplicate-sorter/main.webp", {
-      ko: "번트시프트 PC 화면. 연습용 그림이 '똑같음' 묶음으로 나뉘고, 묶음마다 한 장에 초록색 '남기기 추천' 표시",
+      ko: "Burnt Sift PC 화면. 연습용 그림이 '똑같음' 묶음으로 나뉘고, 묶음마다 한 장에 초록색 '남기기 추천' 표시",
       en: "Burnt Sift on a PC: practice images sorted into identical groups, with the one to keep marked in green in each",
-      ja: "バーントシフトのPC画面。練習用の絵が「同じ」グループに分かれ、グループごとに1枚へ緑の「残すのをおすすめ」の印",
+      ja: "Burnt SiftのPC画面。練習用の絵が「同じ」グループに分かれ、グループごとに1枚へ緑の「残すのをおすすめ」の印",
       zh: "Burnt Sift电脑界面：练习图被分成若干“完全相同”的分组，每组有一张以绿色标记为推荐保留",
     }),
     features: [
