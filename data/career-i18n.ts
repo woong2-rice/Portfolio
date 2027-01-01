@@ -54,7 +54,7 @@ const en: Career = {
       year: "2024",
       items: [
         {
-          org: "Kyonggi University, Institute of Lifelong Education, Academic Affairs",
+          org: "Kyonggi University, Continuing Education Center, Academic Affairs",
           role: "Work-study student",
           period: "Fall semester 2024 to spring semester 2025",
           when: "Fall 2024 to spring 2025",
@@ -525,17 +525,16 @@ export const careerUi = {
   gap: { ko: " ", en: " ", ja: "", zh: "" },
   mail: { ko: "메일 보내기", en: "Send an email", ja: "メールを送る", zh: "发送邮件" },
   pdf: { ko: "1장 PDF로 저장", en: "Save as one-page PDF", ja: "1枚のPDFで保存", zh: "保存为一页 PDF" },
-  experience: { ko: "일해 본 곳", en: "Where I have worked", ja: "働いた場所", zh: "工作过的地方" },
-  cases: { ko: "대표 경험 세 가지", en: "Three key experiences", ja: "代表的な三つの経験", zh: "三段代表经历" },
-  ways: { ko: "일하는 방식", en: "How I work", ja: "仕事の進め方", zh: "做事方式" },
+  cases: { ko: "대표 경험", en: "Key experiences", ja: "代表的な経験", zh: "代表经历" },
+  kind: { ko: "취업용 포트폴리오", en: "Career portfolio", ja: "就職用ポートフォリオ", zh: "求职作品集" },
+  fields: { ko: "문화유산 · 관광 · 사업 기획", en: "Heritage · Tourism · Planning", ja: "文化遺産 · 観光 · 事業企画", zh: "文化遗产 · 旅游 · 项目策划" },
+  intro: { ko: "소개", en: "About", ja: "紹介", zh: "介绍" },
+  services: { ko: "직접 만든 서비스", en: "Services I built", ja: "自分で作ったサービス", zh: "亲自做的服务" },
   projects: { ko: "직접 해 본 프로젝트", en: "My own projects", ja: "自分で手がけたプロジェクト", zh: "亲自做过的项目" },
   background: { ko: "학력과 자격", en: "Education and certificates", ja: "学歴と資格", zh: "学历与资格" },
-  closing: { ko: "함께 일할 이야기를 기다립니다", en: "I'd love to hear about working together", ja: "一緒に働くお話をお待ちしています", zh: "期待与您聊聊合作" },
   open: { ko: "{name} 열어 보기", en: "Open {name}", ja: "{name}を開く", zh: "打开{name}" },
   newTab: { ko: "(새 창)", en: "(opens in a new tab)", ja: "(新しいタブ)", zh: "（新标签页）" },
   story: { ko: "만든 이야기 보기", en: "Read how it was made", ja: "制作の話を見る", zh: "查看制作故事" },
-  all: { ko: "만든 작품 모두 보기", en: "See all projects", ja: "作品をすべて見る", zh: "查看全部作品" },
-  // 인쇄용 1장에서만 쓰는 제목
   sheetStrengths: { ko: "할 수 있는 일", en: "What I can do", ja: "できること", zh: "我能做的事" },
   sheetExperience: { ko: "경험", en: "Experience", ja: "経験", zh: "经历" },
 } satisfies Record<string, L>;

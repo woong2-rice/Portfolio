@@ -187,11 +187,22 @@ a {
   --career-field: #06525c;
   --career-field-ink: #ffffff;
   --career-accent: #06525c;
+  --career-text: #3a3a3c;
+  --career-hair: #d9d9de;
 }
 :root[data-theme="dark"] {
   --career-field: #0c1c1f;
   --career-field-ink: #dcefec;
   --career-accent: #8fcac3;
+  --career-text: #d2d2d7;
+  --career-hair: #3a3a3c;
+}
+
+/* 경험 그림: 투명 바탕의 선그림을 가림막으로 써서, 밝은 화면과 어두운 화면에서 선 색이 저절로 바뀝니다 */
+.career-plate {
+  aspect-ratio: 16 / 10;
+  background: var(--career-accent);
+  mask: var(--plate) center / contain no-repeat;
 }
 
 /* 일본어·중국어는 띄어쓰기가 없어 글자 사이에서 줄을 바꾸고, 문장부호가 줄 앞에 오지 않게 합니다 */

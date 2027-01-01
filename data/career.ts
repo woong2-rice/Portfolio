@@ -146,6 +146,7 @@ export const career: Career = {
     },
   ],
 
+  /** 지금은 화면에 없어요. ways와 projects의 parts는 목업에 자리가 없어 2026-12-31에 뺐고, 되살릴 때를 위해 글만 남겨 둡니다 */
   ways: [
     {
       title: "문제를 찾아 정리합니다",
